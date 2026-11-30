@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sergey · HW review: remake or rip-off?</title>
+<style>
+:root{
+  --bg:#eceef1; --card:#fbfaf7; --ink:#262c38; --muted:#6f7583; --line:#e1e2e6;
+  --accent:#56649a; --accent-soft:#eceef6; --good:#3c7a66; --good-soft:#e6f0ec;
+  --bad:#b3402a; --bad-soft:#fbebe6; --gold:#b7791f; --gold-soft:#fdf3e1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px 12px}
+.top h1{margin:0 auto 10px;font:700 21px/1.2 Georgia,"Times New Roman",serif;max-width:920px}
+.top h1 small{font:500 13px system-ui,sans-serif;color:var(--muted);margin-left:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:920px;margin:0 auto}
+.tab{background:#fdfcfa;border:1px solid var(--line);color:var(--ink);padding:8px 10px;border-radius:12px;font-size:14px;cursor:pointer;text-align:left;line-height:1.25}
+.tab .n{display:block;color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.08em}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab.active .n{color:#dde1ef}
+main{max-width:920px;margin:22px auto 80px;padding:0 16px}
+.slide{background:var(--card);padding:30px 34px;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px rgba(38,44,56,.04)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+h2{font:700 32px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 14px}
+h3{font:700 19px/1.3 system-ui,sans-serif;margin:22px 0 8px}
+.intro{font-size:18px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:15px}
+.hidden{display:none!important}
+button{font:inherit}
+.score{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#5b6898,#7380a8);color:#fbfaf7;border-radius:16px;padding:18px 22px;margin:6px 0 16px}
+.score b{font:800 54px/1 Georgia,serif}
+.score span{font-size:16px;line-height:1.4}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.areas span{background:var(--good-soft);color:var(--good);border-radius:999px;padding:5px 13px;font-size:15px;font-weight:600}
+.areas span::before{content:"✓ ";font-weight:800}
+.wins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.win{background:#fdfcfa;border:1px solid var(--line);border-left:4px solid var(--good);border-radius:0 12px 12px 0;padding:10px 14px}
+.win .ph{font:italic 18px/1.4 Georgia,serif}
+.win .ph b{font-style:normal;color:var(--good);background:var(--good-soft);padding:0 4px;border-radius:4px}
+.win small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
+.fixed{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fixed span{background:#fdfcfa;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15.5px}
+.fixed span b{color:var(--good)}
+.fm{border-bottom:1px solid var(--line);padding:14px 0}
+.fm .sent{font-size:19px;line-height:2.15}
+.num{display:inline-block;min-width:26px;font-weight:800;color:var(--accent)}
+.chunk{cursor:pointer;padding:2px 6px;border-radius:7px;border:1px dashed #c9d0de;background:#fdfcfa;margin:0 1px}
+.chunk:hover{border-color:#9aa6c2}
+.chunk.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.chunk.right{background:var(--good-soft);border-color:var(--good);color:var(--good);border-style:solid;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.answer{padding:9px 12px;font-size:16px;border:1px solid #c9d0de;border-radius:9px;background:#fdfcfa;min-width:0}
+.row .answer{flex:1;max-width:420px}
+.answer.ok{border-color:var(--good);background:var(--good-soft)}
+.answer.no{border-color:var(--bad);background:var(--bad-soft)}
+.hint,.reveal,.footnav button{cursor:pointer;padding:8px 13px;border-radius:9px;border:1px solid #c9d0de;background:#fdfcfa;color:var(--ink);font-size:14px}
+.helper{background:var(--gold-soft);padding:8px 12px;border-radius:8px;font-size:14.5px;margin-top:6px}
+.feedback{font-size:14.5px;margin-top:6px}
+.feedback.good{color:var(--good);font-weight:700}.feedback.bad{color:var(--bad);font-weight:700}
+.correct{color:var(--good);font-weight:700;font-size:15px;margin-top:4px}
+.reveal{border-color:var(--accent)!important;color:var(--accent)!important;font-weight:600;margin-top:6px}
+.check{cursor:pointer;margin-top:18px;padding:11px 20px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px}
+.got{display:inline-block;margin:18px 0 0 12px;color:var(--good);font-weight:800}
+.para{background:#fdfcfa;border:2px solid var(--good);border-radius:14px;padding:14px 18px;margin:18px 0 0;font:18px/1.6 Georgia,serif}
+.para small{display:block;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin-bottom:4px}
+.para b{color:var(--good)}
+.note{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 14px;margin:14px 0;font-size:15.5px}
+.note b{color:var(--accent)}
+.q{border-bottom:1px solid var(--line);padding:13px 0}
+.q .p{font-size:18px}
+.choice{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.choice button{cursor:pointer;background:#fdfcfa;border:1px solid #c9d0de;border-radius:9px;padding:6px 13px;font-weight:600}
+.choice button.right{background:var(--good);border-color:var(--good);color:#fff}
+.choice button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 6px}
+.rule div{background:#fdfcfa;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.rule div b.f{display:block;font:700 20px Georgia,serif;color:var(--accent)}
+.rule i b{color:var(--accent);font-style:normal}
+.bank{display:flex;gap:8px;flex-wrap:wrap;margin:12px -8px 6px;padding:10px 8px;position:sticky;top:var(--top,120px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bank span{border:1px solid var(--accent);color:var(--accent);font-weight:600;padding:5px 14px;border-radius:999px;cursor:pointer;background:#fdfcfa}
+.bank span.used{text-decoration:line-through;color:#a3abbd;border-color:#d5dae5;background:#f3f5f9;font-weight:400}
+.gq{border-bottom:1px solid var(--line);padding:14px 0}
+.gq .p{font-size:18px;margin-bottom:6px}
+.footnav{display:flex;justify-content:space-between;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.footnav button:disabled{visibility:hidden}
+@media(max-width:680px){.slide{padding:20px 16px}.tabs{grid-template-columns:1fr 1fr}.wins,.rule{grid-template-columns:1fr}h2{font-size:26px}.score b{font-size:42px}}
+.fm .why{display:none;margin-top:6px;font-size:.92rem;color:#4b5263;background:#f3f4f8;border-radius:8px;padding:8px 10px}
+.fm.done .why{display:block}
+.rule.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:680px){.rule.three{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <h1>Remake or rip-off? <small>Sergey · HW review · 30 November</small></h1>
+  <nav class="tabs">
+    <button class="tab" onclick="go(0)"><span class="n">01</span>What went well</button>
+    <button class="tab" onclick="go(1)"><span class="n">02</span>Your answer</button>
+    <button class="tab" onclick="go(2)"><span class="n">03</span>Although, despite, not only</button>
+    <button class="tab" onclick="go(3)"><span class="n">04</span>Say it like a reviewer</button>
+  </nav>
+</header>
+<main>
+
+<section class="slide">
+  <div class="eyebrow">01 · 3 min</div>
+  <h2>What went well</h2>
+  <div class="score"><b>30 / 30</b><span>Homework “Persona 4 Revival”:<br>every closed task correct, in 25 minutes.</span></div>
+  <div class="areas"><span>Reading 6/6</span><span>Remake, port, whereas 8/8</span><span>Articles 8/8</span><span>FCE transformations 8/8</span></div>
+  <h3>FCE transformations: all correct</h3>
+  <p class="muted">The hardest part of the homework, and no mistakes: <i>I <b>would rather you didn't</b></i>, <i>I <b>wish I had pre-ordered</b></i>, <i>he <b>had difficulty beating</b></i>.</p>
+  <h3>Strong language in your answer</h3>
+  <div class="wins">
+    <div class="win"><div class="ph">the original and the remake <b>have a lot in common</b></div><small>a phrase from the homework, used in your own idea</small></div>
+    <div class="win"><div class="ph">studios can <b>abuse the idea</b> of remaking games</div><small>a precise, strong verb</small></div>
+    <div class="win"><div class="ph">make the game <b>playable on modern platforms</b></div><small>exactly how reviewers describe ports and remakes</small></div>
+    <div class="win"><div class="ph"><b>time-tested</b> mechanics · <b>on the other hand</b></div><small>a good collocation and a clear counter-argument</small></div>
+  </div>
+  <div class="note"><b>Next step:</b> in the closed tasks you used <b>whereas</b>, <b>worlds apart</b> and <b>by way of contrast</b> perfectly, but they didn't appear in your answer. You'll see them in the polished version on the next slide.</div>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · 12 min</div>
+  <h2>Your answer</h2>
+  <p class="intro">These are your sentences. In each line, <b>click the part with the mistake</b>, then write the correct version. After a correct fix you'll see <b>why</b>.</p>
+  <div class="exercise">
+    <div class="fm" data-bad="0" data-answers='["although", "even though", "though", "despite the fact that"]'>
+      <div class="sent"><span class="num">1</span><span class="chunk" data-i="0">Despite</span> <span class="chunk" data-i="1">the original game and remake have</span> <span class="chunk" data-i="2">a lot in common</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">after Despite there is no subject + verb</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">Although / even though</div>
+      <div class="why"><b>Why:</b> <b>Despite</b> + a noun or -ing: <i>Despite <u>the delay</u></i>, <i>Despite <u>having</u> a lot in common</i>. Here there is a subject + verb (<i>the original and the remake <u>have</u></i>), so: <b>Although</b> / <b>Even though</b> (or <i>Despite the fact that</i>).</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["provide", "usually provide"]'>
+      <div class="sent"><span class="num">2</span><span class="chunk" data-i="0">usually remakes</span> <span class="chunk" data-i="1">provides</span> <span class="chunk" data-i="2">a new experience</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">remakes = they</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">provide</div>
+      <div class="why"><b>Why:</b> <b>Remakes</b> is plural (= they), so the verb has no -s: <i>remakes <b>provide</b></i>. One remake <b>provides</b>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["remakes deserve full price", "remakes deserve a full price", "remakes deserve a full price tag", "remakes deserve the full price", "remakes are worth full price", "remakes are worth the full price", "remakes justify full price", "remakes justify a full price", "remakes justify the full price", "remakes justify a full price tag"]'>
+      <div class="sent"><span class="num">3</span><span class="chunk" data-i="0">This alone makes me feel that</span> <span class="chunk" data-i="1">remakes have the right to have a full price</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">one verb: заслуживают</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">remakes deserve full price</div>
+      <div class="why"><b>Why:</b> A game doesn't <i>have</i> a price, and <i>have the right</i> is about people and laws. For a price we say: a remake <b>deserves</b> full price / <b>is worth</b> full price / <b>justifies</b> full price.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["we have faced", "we&#39;ve faced", "we have often faced", "we&#39;ve often faced", "we are used to facing", "we&#39;re used to facing", "we have been faced with", "we&#39;ve been faced with", "we are often faced with", "we&#39;re often faced with"]'>
+      <div class="sent"><span class="num">4</span><span class="chunk" data-i="0">Sometimes studios abuse the idea of remaking games, and</span> <span class="chunk" data-i="1">we used to face with</span> <span class="chunk" data-i="2">situations like The Last of Us</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">it still happens today, and face takes no preposition</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">we have faced</div>
+      <div class="why"><b>Why:</b> <b>used to + verb</b> = it happened in the past but not now. You mean it still happens: <b>we have faced</b> (experience up to now) or <b>we are used to facing</b> (мы привыкли). Also: <i>face something</i> (no <i>with</i>), but <i>be faced <b>with</b> something</i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["weren&#39;t any differences", "were no differences", "was no difference", "weren&#39;t differences", "were hardly any differences", "was hardly any difference"]'>
+      <div class="sent"><span class="num">5</span><span class="chunk" data-i="0">and there</span> <span class="chunk" data-i="1">wasn&#x27;t differences</span> <span class="chunk" data-i="2">between the remastered and remake versions</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">differences is plural</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">weren&#x27;t any differences</div>
+      <div class="why"><b>Why:</b> <b>differences</b> is plural, so <b>were</b>: <i>there <b>weren't any</b> differences</i> / <i>there <b>were no</b> differences</i> (or singular: <i>there <b>was no</b> difference</i>).</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["higher resolution", "better resolution", "increased resolution", "improved resolution"]'>
+      <div class="sent"><span class="num">6</span><span class="chunk" data-i="0">except for</span> <span class="chunk" data-i="1">extended resolution</span> <span class="chunk" data-i="2">and frame rate</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">resolution and frame rate go up, they don't get longer</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">higher resolution</div>
+      <div class="why"><b>Why:</b> <b>extended</b> = made longer: <i>an extended edition, an extended warranty</i>. Resolution and frame rate are numbers, so they get <b>higher</b>: <i>higher resolution, a higher frame rate</i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["perfect remakes", "some perfect remakes"]'>
+      <div class="sent"><span class="num">7</span><span class="chunk" data-i="0">But on the other hand, we have</span> <span class="chunk" data-i="1">a perfect remakes</span> <span class="chunk" data-i="2">like Silent Hill or Resident Evil</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">remakes is plural</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">perfect remakes</div>
+      <div class="why"><b>Why:</b> <b>a / an</b> = one, so never with a plural: <i><b>a</b> perfect remake</i> or <i>perfect remake<b>s</b></i>. (And game titles start with capitals: <i>Silent Hill, Resident Evil</i>.)</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["the game", "games", "the games", "a game"]'>
+      <div class="sent"><span class="num">8</span><span class="chunk" data-i="0">because they don&#x27;t only make</span> <span class="chunk" data-i="1">game</span> <span class="chunk" data-i="2">playable on modern platforms</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">game is singular and countable</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">the game</div>
+      <div class="why"><b>Why:</b> A singular countable noun can't stand alone: <b>the game</b> (this one) or <b>games</b> (in general). And <i>don't just make … but also change</i> sounds more natural than <i>don't only make</i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["sometimes", "often", "at times"]'>
+      <div class="sent"><span class="num">9</span><span class="chunk" data-i="0">but change game design from old and</span> <span class="chunk" data-i="1">somewhere</span> <span class="chunk" data-i="2">compromise solutions of those years</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">кое-где ≠ somewhere here</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">sometimes</div>
+      <div class="why"><b>Why:</b> <b>somewhere</b> is about place. Russian «кое-где / местами» about solutions = <b>sometimes</b>: <i>old, <b>sometimes</b> compromise solutions</i>. (<i>A compromise solution</i> is a fixed phrase, it's correct.)</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["hard work"]'>
+      <div class="sent"><span class="num">10</span><span class="chunk" data-i="0">It&#x27;s</span> <span class="chunk" data-i="1">a hard work</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">work is uncountable here</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">hard work</div>
+      <div class="why"><b>Why:</b> <b>work</b> (= effort) is uncountable: <i>It's <b>hard work</b></i>, <i>it took less <b>work</b></i>. <i>A work</i> = a work of art: <i>a work by Kojima</i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["things can go wrong", "things can sometimes go wrong", "things don&#39;t always go well", "things don&#39;t always go to plan", "not everything goes well", "things can&#39;t always go well", "it doesn&#39;t always work out", "things don&#39;t always work out"]'>
+      <div class="sent"><span class="num">11</span><span class="chunk" data-i="0">and</span> <span class="chunk" data-i="1">not always things can go well</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">say what can happen, not what can't</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">things can go wrong</div>
+      <div class="why"><b>Why:</b> English doesn't start a normal sentence with <i>not always</i> (that needs inversion and sounds formal). To show possibility with <b>can</b>, say what may happen: <i>things <b>can go wrong</b></i>. Or without a modal: <i>things <b>don't always go</b> well</i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["the right to choose"]'>
+      <div class="sent"><span class="num">12</span><span class="chunk" data-i="0">it&#x27;s important to have</span> <span class="chunk" data-i="1">right to choice</span> <span class="chunk" data-i="2">which version of the game to play</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">right needs an article, and after to comes a verb</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">the right to choose</div>
+      <div class="why"><b>Why:</b> It's a fixed phrase: <b>the right to</b> + verb: <i>the right <b>to choose</b>, the right to vote</i>. <i>Choice</i> is the noun: <i>it's your choice</i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["a gamer might want", "gamers might want", "a player might want", "players might want", "they might want", "a gamer may want", "gamers may want", "players may want", "a gamer would like", "gamers would like", "players would like", "they would like", "they&#39;d like", "a gamer wants", "gamers want", "players want", "they want"]'>
+      <div class="sent"><span class="num">13</span><span class="chunk" data-i="0">the right to choose which version</span> <span class="chunk" data-i="1">gamer could want</span> <span class="chunk" data-i="2">to play</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">one gamer needs an article; may / might for “может захотеть”</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">a gamer might want</div>
+      <div class="why"><b>Why:</b> <b>gamer</b> is singular countable: <b>a gamer</b> (or <b>gamers</b>). For possibility in the present (может захотеть) we use <b>might / may</b>: <i>which version a gamer <b>might want</b> to play</i>. <i>Could want</i> sounds unnatural.</div>
+    </div>
+    <button class="check fmcheck">Check</button>
+    <div class="para hidden" id="para"><small>Your answer, polished</small><b>Although</b> the original game and <b>the</b> remake have a lot in common, remakes usually <b>provide</b> a new experience, different from <b>the original</b>. <b>This alone</b> makes me feel that remakes <b>deserve full price</b>. Sometimes studios abuse the idea of remaking games, and <b>we have faced</b> situations like The Last of Us, which has <b>three versions</b> (the original, the remaster and the remake) <b>in eight years</b>, and there <b>weren't any differences</b> between the remastered and the remade versions, except for <b>higher resolution</b> and frame rate. <b>By way of contrast</b>, we have <b>perfect remakes</b> like Silent Hill or Resident Evil, because they don't just make <b>the game</b> playable on modern platforms, <b>but also</b> change the game design from old, <b>sometimes</b> compromise solutions of their time to modern, time-tested mechanics to make the gameplay more comfortable. It's <b>hard work</b>, and <b>things can go wrong</b>, so it's important to have respect <b>for</b> all versions of a game without thinking that some of them took less <b>work</b>. Also, it's important to have <b>the right to choose</b> which version of the game <b>a gamer might want</b> to play.</div>
+    <div class="hidden" id="after"><div class="note"><b>Also in your text:</b> 3 version for 8 years → <b>three versions in eight years</b> · respect to → respect <b>for</b> · took less working → took less <b>work</b> · different from original idea → different from <b>the original</b> · Only this thing makes me feel like → <b>This alone</b> makes me feel that · video-games → <b>video games</b> · the last of us, silent hill → <b>The Last of Us</b>, <b>Silent Hill</b>.</div>
+    <div class="note"><b>Upgrade with the homework words:</b> <i>The remaster and the remake of The Last of Us are hardly <b>worlds apart</b>, <b>whereas</b> the new Silent Hill 2 is a different game.</i></div></div>
+  </div>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">03 · 6 min</div>
+  <h2>Although, despite, not only</h2>
+  <div class="rule three">
+    <div><b class="f">although / even though</b>+ subject + verb<br><i>Although the remake <b>looks</b> better, the story is the same.</i></div>
+    <div><b class="f">despite / in spite of</b>+ noun or -ing<br><i>Despite <b>the delay</b> … · Despite <b>having</b> a lot in common …</i></div>
+    <div><b class="f">not only … but also</b>a pair<br><i>It <b>not only</b> looks better <b>but also</b> plays better. · <b>Not only does</b> it look better, but it also …</i></div>
+  </div>
+  <div class="exercise">
+    <div class="q" data-k="Despite" data-why="The delay is a noun: despite + noun."><div class="p">1. ___ the delay, the remake sold two million copies in its first week.</div><div class="choice"><button>Although</button><button>Despite</button><button>Even though</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="Although" data-why="A subject + verb follows (the remaster looked): although."><div class="p">2. ___ the remaster looked sharper, it still had the old fixed camera.</div><div class="choice"><button>Despite</button><button>In spite of</button><button>Although</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="Despite" data-why="-ing form: despite + having."><div class="p">3. ___ having the same story, the remake feels like a new game.</div><div class="choice"><button>Despite</button><button>Even though</button><button>Although</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="the fact that" data-why="Despite + subject + verb is possible only with the fact that."><div class="p">4. I pre-ordered it despite ___ the trailer showed almost nothing.</div><div class="choice"><button>the fact that</button><button>that</button><button>of</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="Even though" data-why="A subject + verb follows (it costs): even though."><div class="p">5. ___ it costs full price, the port adds nothing new.</div><div class="choice"><button>In spite of</button><button>Even though</button><button>Despite</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="but also" data-why="Not only … but also is a pair."><div class="p">6. The remake not only fixes the camera ___ adds a new ending.</div><div class="choice"><button>and also</button><button>but too</button><button>but also</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="does the remake have" data-why="Not only at the start of a sentence → question word order: Not only does it have …"><div class="p">7. Not only ___ new voice actors, but it also has a new soundtrack.</div><div class="choice"><button>the remake has</button><button>does the remake have</button><button>has the remake</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="might" data-why="Possibility now (может захотеть): might / may."><div class="p">8. A new player ___ want to start with the remake instead of the original.</div><div class="choice"><button>can</button><button>must</button><button>might</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="can go" data-why="Can + base form for something that is possible."><div class="p">9. Remaking a classic is risky, and things ___ wrong.</div><div class="choice"><button>can go</button><button>are able to go</button><button>can going</button></div><div class="feedback"></div></div>
+  </div>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">04 · 5 min</div>
+  <h2>Say it like a reviewer</h2>
+  <p class="intro">Phrases from your polished answer. <b>One phrase is extra.</b> Tap a phrase in the bank when you use it.</p>
+  <div class="bank"><span>replaces</span><span>worth</span><span>time-tested</span><span>respect for</span><span>deserves</span><span>hard work</span><span>faced with</span><span>the right to choose</span><span>higher</span></div>
+  <div class="exercise">
+    <div class="gq"><div class="p"><span class="num">1</span>With new levels and a rebuilt engine, this remake really ___ full price.</div><div class="row"><input class="answer" data-answers='["deserves"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">заслуживает</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">deserves</div></div>
+    <div class="gq"><div class="p"><span class="num">2</span>It&#x27;s just a port with no new content, so it isn&#x27;t ___ seventy dollars.</div><div class="row"><input class="answer" data-answers='["worth"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">стоит своих денег</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">worth</div></div>
+    <div class="gq"><div class="p"><span class="num">3</span>On PS5 the remaster runs at a ___ frame rate: 60 fps instead of 30.</div><div class="row"><input class="answer" data-answers='["higher"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">a bigger number</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">higher</div></div>
+    <div class="gq"><div class="p"><span class="num">4</span>Rebuilding a game from scratch in a new engine is ___.</div><div class="row"><input class="answer" data-answers='["hard work"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">a lot of effort; no article</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">hard work</div></div>
+    <div class="gq"><div class="p"><span class="num">5</span>Players should have ___ between the original and the remake.</div><div class="row"><input class="answer" data-answers='["the right to choose"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">an article + to + verb</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">the right to choose</div></div>
+    <div class="gq"><div class="p"><span class="num">6</span>When a studio releases three versions of one game, fans are ___ a difficult question: which one to buy?</div><div class="row"><input class="answer" data-answers='["faced with"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">passive + with</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">faced with</div></div>
+    <div class="gq"><div class="p"><span class="num">7</span>The remake ___ the old fixed cameras with a modern over-the-shoulder view.</div><div class="row"><input class="answer" data-answers='["replaces"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">replace A with B</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">replaces</div></div>
+    <div class="gq"><div class="p"><span class="num">8</span>Instead of experimenting, the sequel uses ___ mechanics that players already love.</div><div class="row"><input class="answer" data-answers='["time-tested", "time tested"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">проверенные временем — from your answer</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">time-tested</div></div>
+    <button class="check gcheck">Check</button>
+  </div>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+</main>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')), tabs=[].slice.call(document.querySelectorAll('.tab'));
+  window.go=function(i){i=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){s.style.display=j===i?'block':'none'});tabs.forEach(function(t,j){t.classList.toggle('active',j===i)});window.scrollTo(0,0)};
+  slides.forEach(function(s,j){var p=s.querySelector('.prev'),n=s.querySelector('.next');p.disabled=j===0;n.disabled=j===slides.length-1;p.onclick=function(){go(j-1)};n.onclick=function(){go(j+1)}});
+  function setTop(){document.documentElement.style.setProperty('--top',document.querySelector('.top').offsetHeight+'px')}setTop();addEventListener('resize',setTop);
+  function norm(s){return String(s||'').toLowerCase().replace(/[’‘`´ʼ′]/g,"'").replace(/[.,!?;:"“”]+/g,' ').replace(/\s+/g,' ').trim()}
+  function match(list,v){return list.some(function(a){return norm(a)===norm(v)})}
+  function fb(f,ok,t){f.textContent=t;f.className='feedback '+(ok?'good':'bad')}
+  function got(btn,ok,all){var g=btn.parentNode.querySelector('.got');if(!g){g=document.createElement('span');g.className='got';btn.after(g)}g.textContent='Got: '+ok+' / '+all+(ok===all?' 🎉':'')}
+  document.querySelectorAll('.hint').forEach(function(b){b.onclick=function(){b.closest('.fm,.gq').querySelector('.helper').classList.toggle('hidden')}});
+  document.querySelectorAll('.reveal').forEach(function(b){b.onclick=function(){b.nextElementSibling.classList.remove('hidden')}});
+  document.querySelectorAll('input').forEach(function(i){i.setAttribute('autocomplete','off');i.setAttribute('spellcheck','false');i.setAttribute('autocapitalize','off')});
+  document.querySelectorAll('.fm').forEach(function(q){q.querySelectorAll('.chunk').forEach(function(c){c.onclick=function(){
+    if(q.classList.contains('done'))return;q.querySelectorAll('.chunk').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');q.querySelector('.fix').focus()}})});
+  document.querySelector('.fmcheck').onclick=function(){var b=this,qs=document.querySelectorAll('.fm'),ok=0;
+    qs.forEach(function(q){if(q.classList.contains('done')){ok++;return}
+      var sel=q.querySelector('.chunk.sel'),inp=q.querySelector('.fix'),f=q.querySelector('.feedback'),rev=q.querySelector('.reveal');inp.classList.remove('ok','no');
+      if(!sel){fb(f,false,'Click the part with the mistake first.');rev.classList.add('hidden');return}
+      if(+sel.dataset.i!==+q.dataset.bad){fb(f,false,'This part is fine. The mistake is somewhere else.');rev.classList.remove('hidden');return}
+      if(!inp.value.trim()){fb(f,false,'Right place! Now write the correct version.');rev.classList.add('hidden');return}
+      if(match(JSON.parse(q.dataset.answers),inp.value)){ok++;inp.classList.add('ok');fb(f,true,'Found and fixed!');sel.classList.remove('sel');sel.classList.add('right');sel.textContent=inp.value.trim();q.classList.add('done');rev.classList.add('hidden')}
+      else{inp.classList.add('no');fb(f,false,'Right place, but not the right fix yet.');rev.classList.remove('hidden')}});
+    got(b,ok,qs.length);if(ok===qs.length){['para','after'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.remove('hidden')})}};
+  document.querySelectorAll('.q').forEach(function(q){q.querySelectorAll('.choice button').forEach(function(b){b.onclick=function(){
+    if(q.classList.contains('done'))return;var f=q.querySelector('.feedback');
+    if(b.textContent===q.dataset.k){b.classList.add('right');q.classList.add('done');fb(f,true,'Correct. '+q.dataset.why)}else{b.classList.add('wrong');fb(f,false,'Not quite. Try again.')}}})});
+  document.querySelectorAll('.bank span').forEach(function(s){s.onclick=function(){s.classList.toggle('used')}});
+  document.querySelectorAll('.gcheck').forEach(function(btn){btn.onclick=function(){var b=this,qs=b.closest('.slide').querySelectorAll('.gq'),ok=0;
+    qs.forEach(function(q){var inp=q.querySelector('.answer'),v=inp.value.trim(),f=q.querySelector('.feedback'),rev=q.querySelector('.reveal');inp.classList.remove('ok','no');
+      if(!v){fb(f,false,'Write your answer first.');return}
+      var y=match(JSON.parse(inp.dataset.answers),v);inp.classList.add(y?'ok':'no');fb(f,y,y?'Correct!':'Not yet. Try again or show the answer.');rev.classList.toggle('hidden',y);if(y)ok++});
+    got(b,ok,qs.length)}});
+  document.querySelectorAll('.mood').forEach(function(m){m.onclick=function(){document.querySelectorAll('.mood').forEach(function(x){x.classList.toggle('picked',x===m)})}});
+  go(0);
+})();
+</script>
+
+</body>
+</html>
