@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anastasia · Wir schmücken das Zimmer</title>
+<style>
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --ink:#22343f; --muted:#62767f; --line:#dbe5e9;
+  --accent:#a5472f; --accent-soft:#f6e9e2; --teal:#2f5d50; --teal-soft:#e4efe9;
+  --bad:#a8432c; --violet:#6b5a3a; --violet-soft:#f3eee2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px 10px}
+.top h1{margin:0 0 9px;font:600 21px/1.2 Georgia,"Times New Roman",serif}
+.top h1 small{font:500 13px system-ui,sans-serif;color:var(--muted);margin-left:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-bottom:3px}
+.tab{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--ink);padding:6px 11px;border-radius:999px;font-size:12.5px;cursor:pointer}
+.tab .n{color:var(--accent);font-weight:700;margin-right:4px}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab.active .n{color:#fff}
+main{max-width:920px;margin:22px auto 80px;padding:0 16px}
+.slide{background:var(--card);padding:30px 34px;border:1px solid var(--line);border-radius:16px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+h2{font:600 34px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 12px}
+h3{font:600 22px/1.25 Georgia,serif;margin:0 0 8px}
+.intro{font-size:18px}
+.muted{color:var(--muted);font-size:15px}
+.new{font-weight:700;color:var(--accent)}
+.rule{padding:14px 18px;border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;margin:18px 0}
+.rule p{margin:4px 0}
+.exercise{margin:14px 0}
+.question{border-bottom:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:minmax(0,1fr) 230px auto;gap:9px;align-items:center}
+.prompt{grid-column:1/-1}
+.prompt .num{display:inline-block;min-width:24px;font-weight:700;color:var(--accent)}
+.prompt .gloss{color:var(--muted)}
+.answer{padding:10px 12px;font-size:16px;border:1px solid #cdbfb2;border-radius:9px;min-width:0;background:#fff}
+.answer.ok{border-color:var(--teal);background:var(--teal-soft)}
+.answer.no{border-color:var(--bad);background:#fbece7}
+button{font:inherit}
+.hint,.reveal,.footnav button,.levels button,.tried{cursor:pointer;padding:8px 13px;border-radius:9px;border:1px solid #d6c8bb;background:#fff;color:var(--ink);font-size:14px}
+.hidden{display:none}
+.helper,.correct,.feedback{grid-column:1/-1;font-size:14.5px}
+.helper{background:#f3ece4;padding:8px 12px;border-radius:8px}
+.feedback.bad{color:var(--bad);font-weight:700}
+.feedback.good{color:var(--teal);font-weight:700}
+.correct{color:var(--teal);font-weight:700;padding:2px 0}
+.reveal{grid-column:1/-1;justify-self:start;border-color:var(--accent)!important;color:var(--accent)!important;font-weight:600}
+.showall{cursor:pointer;margin:16px 0 0 8px;padding:10px 16px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);font-weight:700;font-size:15px}
+.check{cursor:pointer;margin-top:16px;padding:10px 18px;border-radius:10px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:15px}
+.speaking{border-left:4px solid var(--violet);padding:12px 18px 16px;margin:18px 0;background:var(--violet-soft);border-radius:0 12px 12px 0}
+.speaking p{margin:6px 0}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.levels button:disabled{opacity:.45;cursor:not-allowed}
+.levels .tried{border-color:var(--violet);color:var(--violet);font-weight:600}
+.level-box{padding:9px 13px;background:#fff;border-radius:9px;margin:8px 0;font-size:16px;border:1px solid #ddd5ea}
+.level-box .lab{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);font-weight:700}
+.level-box.own{border-style:dashed}
+.speaking textarea{width:100%;min-height:70px;resize:vertical;border:1px solid #d8cfe6;border-radius:9px;padding:9px;font:inherit;margin-top:10px;background:#fff}
+.bank{display:flex;gap:8px;flex-wrap:wrap;margin:14px -8px 6px;padding:10px 8px;position:sticky;top:var(--top,96px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bank span{border:1px solid var(--accent);color:var(--accent);font-weight:600;padding:5px 14px;border-radius:999px;cursor:pointer;background:#fff}
+.bank span.used{text-decoration:line-through;color:#a99d93;border-color:#d8cdc2;background:#f3eee8;font-weight:400}
+.reading{background:#fff;border:1px solid var(--line);padding:22px 26px;border-radius:12px;font:18px/1.65 Georgia,serif}
+.reading p{margin:9px 0}
+.scenario{padding:14px 18px;background:#fff;border:1px solid var(--line);margin:14px 0;border-radius:10px}
+.footnav{display:flex;justify-content:space-between;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.footnav button:disabled{visibility:hidden}
+@media(max-width:680px){.slide{padding:20px 16px}.question{grid-template-columns:minmax(0,1fr) auto}.answer{grid-column:1/-1}h2{font-size:27px}}
+:root{--der:#1d6e9e;--das:#25a04a;--die:#d24e69}
+.der{color:var(--der)}.das{color:var(--das)}.die{color:var(--die)}
+h3{font-size:17px;margin:22px 0 6px}
+.mo svg{display:block;width:100%;height:100%}
+.lexgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.lex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lex .mo{display:block;width:100%;height:92px}
+.lw{font-size:17px}
+.dia{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:6px;vertical-align:1px}
+.dia.der{background:var(--der)}.dia.das{background:var(--das)}.dia.die{background:var(--die)}
+.say{cursor:pointer;font:inherit;font-size:13px;background:var(--teal-soft);color:var(--teal);border:0;border-radius:999px;padding:4px 12px}
+.sortlist{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}
+.sortlist .question{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sortlist .prompt{display:flex;align-items:center;gap:10px;margin:0}
+.sortlist .mo{display:inline-block;width:58px;height:44px}
+.sw-word{font-size:18px;font-weight:600}
+.sortlist .cfb{display:none}
+.choice button.blob,.blobs .blob{color:#fff;border:0;font-weight:700;border-radius:58% 42% 55% 45%/52% 60% 40% 48%;padding:8px 16px}
+.blob.der{background:var(--der)}.blob.das{background:var(--das)}.blob.die{background:var(--die)}
+.choice button.blob.wrong{opacity:.35}
+.choice button.blob.right{outline:3px solid var(--ink);outline-offset:2px}
+.choice{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.choice button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-weight:600}
+.choice button.right{background:var(--teal);border-color:var(--teal);color:#fff}
+.choice button.wrong{border-color:var(--bad);color:var(--bad)}
+.cfb{font-size:14px;margin-top:4px;min-height:1em}
+.cfb.good{color:var(--teal)}.cfb.bad{color:var(--bad)}
+.aspiel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hear{cursor:pointer;font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 22px}
+.blobs{display:flex;gap:14px}
+.blobs .blob{cursor:pointer;font-size:20px;padding:16px 26px}
+.blobs .blob:disabled{opacity:.45;cursor:default}
+.asfb{font-size:17px;min-height:1.4em;text-align:center}
+.gbox,.kbox{position:relative;display:flex;flex-wrap:wrap;gap:8px 22px;border:1.5px solid #8b6fb3;border-radius:6px;padding:14px 16px 12px;margin:10px 0;background:#fff;font-size:17px}
+.kbox{border-color:#2aa198;flex-direction:column}
+.gbox.big{flex-direction:column;font-size:22px}
+.gbox u{text-decoration-thickness:3px;font-weight:800}
+.g,.k{position:absolute;top:-11px;right:10px;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#8b6fb3}
+.k{background:#2aa198}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.tagcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tagcard .mo{display:block;width:70%;height:110px}
+.price{background:var(--accent-soft);color:var(--accent);font-weight:800;border-radius:6px;padding:3px 10px}
+.dialog{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px}
+.dialog p{margin:8px 0}
+.who{display:inline-block;min-width:26px;font-weight:700;color:var(--teal)}
+.who.v{color:var(--accent);min-width:auto;margin-right:4px}
+.slot{display:inline-block;min-width:56px;border-bottom:2px solid var(--muted);text-align:center;font-weight:700}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.pic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.pic .mo{display:block;height:100px}
+.pic .answer{width:100%}
+.question .prompt .mo{display:inline-block;width:70px;height:56px;vertical-align:middle;margin-right:8px}
+.pat{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.05em;vertical-align:middle}
+.play{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 22px;font-size:18px}
+@media(max-width:600px){.lexgrid{grid-template-columns:repeat(2,1fr)}.sortlist{grid-template-columns:1fr}.pics{grid-template-columns:repeat(2,1fr)}.tags{grid-template-columns:1fr 1fr 1fr}.tagcard .mo{height:70px}}
+.choice button.blob.der.right{background:var(--der);color:#fff}.choice button.blob.das.right{background:var(--das);color:#fff}.choice button.blob.die.right{background:var(--die);color:#fff}
+.choice button.blob:disabled:not(.right){opacity:.3}
+.sortlist .choice{flex-wrap:nowrap;margin:0}
+@media(max-width:600px){.sortlist .choice button.blob{padding:6px 10px;font-size:14px}.sortlist .mo{width:40px;height:34px}.sw-word{font-size:16px}.sortlist .prompt{gap:6px}}
+.gbox.row{font-size:22px;gap:10px 44px}
+.gbox u{text-decoration-thickness:3px;font-weight:800}
+.mo.ph img{display:block;width:100%;height:100%;object-fit:contain}
+audio{width:100%;max-width:420px;margin:6px 0}
+.blobs.tap{justify-content:center;margin:10px 0}
+.blobs.tap .blob:active{transform:scale(.92)}
+.free{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%}
+.tags.photos .tagcard{padding:0;overflow:hidden;gap:0;position:relative}
+.tags.photos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.tags.photos .lab{position:absolute;top:10px;left:10px;background:#fff;border-radius:6px;padding:2px 8px;font-weight:700;font-size:14px}
+.tags.photos .price{position:absolute;bottom:10px;right:10px;background:#fff;font-size:17px;box-shadow:0 2px 8px #0002}
+@media(max-width:600px){.tags.photos{grid-template-columns:1fr}}
+.lex .mo.ph img{object-fit:contain}
+.drive-audio{width:100%;max-width:440px;height:96px;border:0;border-radius:10px;background:#f1f3f4;display:block;margin:6px auto}
+
+
+.photo-wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}
+.photo-wrap figure{margin:0;position:sticky;top:calc(var(--top,96px) + 12px)}
+.photo-wrap img{display:block;width:100%;border-radius:12px;box-shadow:0 4px 18px #0002}
+.photo-wrap figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+.photo-wrap .question{grid-template-columns:minmax(0,1fr) 150px auto}
+.vocab{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 4px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
+.card .arr{color:var(--muted)}
+.notes{width:100%;min-height:90px;margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:10px;font:inherit;background:#fffdfa}
+@media(max-width:760px){.photo-wrap{grid-template-columns:1fr}.photo-wrap figure{position:static;max-width:300px;margin:0 auto}.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Wir schmücken das Zimmer <small>Anastasia · Deutsch A1 · 2. Dezember</small></h1>
+  <nav class="tabs"><button class="tab" onclick="go(0)"><span class="n">01</span>Wiederholung</button><button class="tab" onclick="go(1)"><span class="n">02</span>Was siehst du?</button><button class="tab" onclick="go(2)"><span class="n">03</span>Wo ist das?</button><button class="tab" onclick="go(3)"><span class="n">04</span>Wir schmücken!</button><button class="tab" onclick="go(4)"><span class="n">05</span>Hilf mir bitte!</button><button class="tab" onclick="go(5)"><span class="n">06</span>Und bei dir?</button></nav>
+</header>
+<main>
+<section class="slide"><div class="eyebrow">01 · 5 min</div><h2>Wiederholung</h2>
+<p class="intro">Вставь слово из банка. <b>Одно слово лишнее.</b> Нажми на слово в банке, чтобы зачеркнуть его.</p>
+<div class="bank"><span>Decke</span><span>Schau mal</span><span>gemütlich</span><span>Flohmarkt</span><span>möchte</span><span>Wie findest du</span><span>Schublade</span></div>
+<div class="exercise"><div class="question"><div class="prompt"><span class="num">1</span>Der Baum ist sehr hoch. Er geht fast bis zur ___.</div><input class="answer" data-answers='["Decke"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Наверху в комнате.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">Decke</div></div><div class="question"><div class="prompt"><span class="num">2</span>___! Mein Bild hängt jetzt an der Wand.</div><input class="answer" data-answers='["Schau mal"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Так зовут посмотреть.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">Schau mal</div></div><div class="question"><div class="prompt"><span class="num">3</span>Das Zimmer ist klein, aber warm und ___.</div><input class="answer" data-answers='["gemütlich"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Как дома: тепло и приятно.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">gemütlich</div></div><div class="question"><div class="prompt"><span class="num">4</span>Der alte Stuhl ist vom ___. Er war nicht teuer.</div><input class="answer" data-answers='["Flohmarkt"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Там продают старые вещи.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">Flohmarkt</div></div><div class="question"><div class="prompt"><span class="num">5</span>Ich ___ ein Stück Kuchen, bitte.</div><input class="answer" data-answers='["möchte", "moechte"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Вежливо: «я бы хотела».</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">möchte</div></div><div class="question"><div class="prompt"><span class="num">6</span>___ meine neue Lampe? – Sie ist sehr schön!</div><input class="answer" data-answers='["Wie findest du"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Спроси мнение.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">Wie findest du</div></div><button class="check">Prüfen</button></div>
+<div class="footnav"><button class="prev">← Zurück</button><button class="next">Weiter →</button></div></section><section class="slide"><div class="eyebrow">02 · 7 min</div><h2>Was siehst du?</h2>
+<p class="intro">Посмотри на фото. Новые слова к декабрю — прочитай вслух вместе с артиклем.</p>
+<div class="photo-wrap"><figure><img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit Weihnachtsbaum, Regal, Fenster und Geschenken"><figcaption>Ein Wohnzimmer im Dezember</figcaption></figure><div>
+<div class="vocab"><span class="der"><span class="dia der"></span><b>der</b> Weihnachtsbaum</span> <span class="muted">(die Weihnachtsbäume)</span></div>
+<div class="vocab"><span class="die"><span class="dia die"></span><b>die</b> Kugel</span> <span class="muted">(die Kugeln)</span></div>
+<div class="vocab"><span class="die"><span class="dia die"></span><b>die</b> Lichterkette</span> <span class="muted">(die Lichterketten)</span></div>
+<div class="vocab"><span class="das"><span class="dia das"></span><b>das</b> Geschenk</span> <span class="muted">(die Geschenke)</span></div>
+<div class="vocab"><span class="die"><span class="dia die"></span><b>die</b> Spitze</span> <span class="muted">(die Spitzen)</span></div>
+<div class="vocab"><span class="der"><span class="dia der"></span><b>der</b> Vorhang</span> <span class="muted">(die Vorhänge)</span></div>
+<div class="vocab"><span class="die"><span class="dia die"></span><b>die</b> Kiste</span> <span class="muted">(die Kisten)</span></div>
+<div class="speaking"><p><b>Sprich: Was siehst du auf dem Foto? Welche Farbe hat …?</b></p>
+<p class="muted">Назови 5 вещей с цветом: «Ich sehe ein Sofa. Das Sofa ist blau.»</p>
+<div class="levels" data-one="der Weihnachtsbaum · die Kugeln · die Geschenke · das Sofa · der Vorhang · rot · grün · gold · blau · weiß" data-two="Ich sehe … · Der Baum ist … · Die Kugeln sind … · Die Geschenke sind …" data-three="Ich sehe einen Weihnachtsbaum. Der Baum ist grün. Die Kugeln sind rot, gold und silber. Das Sofa ist blau. Die Geschenke sind rot und weiß."></div></div>
+</div></div><textarea class="notes" placeholder="Notizen"></textarea><div class="footnav"><button class="prev">← Zurück</button><button class="next">Weiter →</button></div></section><section class="slide"><div class="eyebrow">03 · 8 min</div><h2>Wo ist das?</h2>
+<div class="rule"><p>9 предлогов: <b>an · auf · hinter · in · neben · über · unter · vor · zwischen</b>.</p>
+<p><b>Wo?</b> (где?) → <b>Dativ</b>: что где <b>стоит / лежит / висит</b>.</p>
+<p><span class="der"><b>der</b></span> / <span class="das"><b>das</b></span> → <b>dem</b> · <span class="die"><b>die</b></span> → <b>der</b> · мн. ч. → <b>den</b> …n</p>
+<p><b>an</b> + dem = <b>am</b> · <b>in</b> + dem = <b>im</b></p>
+<p>stehen · liegen · hängen</p></div>
+<p class="intro">Смотри на фото и вставь предлог из списка. Если после пропуска нет артикля, нужно <b>am</b> или <b>im</b>.</p>
+<div class="photo-wrap"><figure><img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit Weihnachtsbaum, Regal, Fenster und Geschenken"><figcaption>Ein Wohnzimmer im Dezember</figcaption></figure><div><div class="exercise"><div class="question"><div class="prompt"><span class="num">1</span>Der Weihnachtsbaum steht ___ dem Regal und dem Fenster.</div><input class="answer" data-answers='["zwischen"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Слева от ёлки полки с книгами, справа окно. Ёлка посередине.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">zwischen</div></div><div class="question"><div class="prompt"><span class="num">2</span>Die Geschenke liegen ___ dem Baum.</div><input class="answer" data-answers='["unter"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Внизу.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">unter</div></div><div class="question"><div class="prompt"><span class="num">3</span>Die Kugeln hängen ___ Baum.</div><input class="answer" data-answers='["am", "an dem"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">an + dem = ?</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">am</div></div><div class="question"><div class="prompt"><span class="num">4</span>Die Lichterkette hängt ___ Fenster.</div><input class="answer" data-answers='["am", "an dem"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">an + dem = ?</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">am</div></div><div class="question"><div class="prompt"><span class="num">5</span>Die Bücher stehen ___ Regal.</div><input class="answer" data-answers='["im", "in dem"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">in + dem = ?</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">im</div></div><div class="question"><div class="prompt"><span class="num">6</span>Die Kisten stehen ___ dem Regal.</div><input class="answer" data-answers='["auf"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Коробки наверху, на полках.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">auf</div></div><div class="question"><div class="prompt"><span class="num">7</span>Das Sofa steht ___ dem Fenster.</div><input class="answer" data-answers='["vor", "unter"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Окно за диваном.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">vor</div></div><div class="question"><div class="prompt"><span class="num">8</span>Der Vorhang hängt ___ dem Baum und dem Fenster.</div><input class="answer" data-answers='["zwischen"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Он посередине.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">zwischen</div></div><button class="check">Prüfen</button></div></div></div><div class="footnav"><button class="prev">← Zurück</button><button class="next">Weiter →</button></div></section><section class="slide"><div class="eyebrow">04 · 8 min</div><h2>Wir schmücken das Zimmer!</h2>
+<div class="rule"><p>Те же 9 предлогов: <b>an · auf · hinter · in · neben · über · unter · vor · zwischen</b>.</p>
+<p><b>Wohin?</b> (куда?) → <b>Akkusativ</b>: куда мы <b>ставим / кладём / вешаем</b>.</p>
+<p><span class="der"><b>der</b></span> → <b>den</b> · <span class="das"><b>das</b></span> → <b>das</b> · <span class="die"><b>die</b></span> → <b>die</b> · <b>an</b> + das = <b>ans</b> · <b>in</b> + das = <b>ins</b></p>
+<p>Просьба другу (du): stell<b>en</b> → <b>Stell</b> …! · leg<b>en</b> → <b>Leg</b> …! · häng<b>en</b> → <b>Häng</b> …!</p></div>
+<p class="intro">Вы с другом обставляете комнату так же, как на фото. Вставь предлог и артикль.</p>
+<div class="photo-wrap"><figure><img src="img/wohnzimmer.jpg" alt="Wohnzimmer mit Weihnachtsbaum, Regal, Fenster und Geschenken"><figcaption>Ein Wohnzimmer im Dezember</figcaption></figure><div><div class="exercise"><div class="question"><div class="prompt"><span class="num">1</span>Stell den Baum ___ Ecke!</div><input class="answer" data-answers='["in die"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Ecke — die. В Akkusativ die не меняется.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">in die</div></div><div class="question"><div class="prompt"><span class="num">2</span>Häng die Kugeln ___ Baum!</div><input class="answer" data-answers='["an den"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Baum — der. Куда? der → den.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">an den</div></div><div class="question"><div class="prompt"><span class="num">3</span>Leg die Geschenke ___ Baum!</div><input class="answer" data-answers='["unter den"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Baum — der. Куда? der → den.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">unter den</div></div><div class="question"><div class="prompt"><span class="num">4</span>Häng die Lichterkette ___ Fenster!</div><input class="answer" data-answers='["ans", "an das"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Fenster — das. an + das = ans.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">ans</div></div><div class="question"><div class="prompt"><span class="num">5</span>Stell das Sofa ___ Fenster!</div><input class="answer" data-answers='["vor das", "vors", "unter das", "unters"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Fenster — das. Диван стоит перед окном.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">vor das</div></div><div class="question"><div class="prompt"><span class="num">6</span>Stell die Bücher ___ Regal!</div><input class="answer" data-answers='["ins", "in das"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Regal — das. in + das = ins.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">ins</div></div><div class="question"><div class="prompt"><span class="num">7</span>Stell die Kisten ___ Regal!</div><input class="answer" data-answers='["auf das", "aufs"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Regal — das. Коробки стоят наверху.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">auf das</div></div><button class="check">Prüfen</button></div>
+<p class="intro" style="margin-top:22px">Теперь глагол: <b>Stell · Leg · Häng</b>.</p>
+<div class="exercise"><div class="question"><div class="prompt"><span class="num">1</span>___ den Teppich vor das Sofa!</div><input class="answer" data-answers='["Leg"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Ковёр лежит → legen.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">Leg</div></div><div class="question"><div class="prompt"><span class="num">2</span>___ das Bild an die Wand!</div><input class="answer" data-answers='["Häng", "Haeng"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Картина висит → hängen.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">Häng</div></div><div class="question"><div class="prompt"><span class="num">3</span>___ die Pflanze auf den Tisch!</div><input class="answer" data-answers='["Stell"]' placeholder="..."><button class="hint">Hinweis</button><div class="hidden helper">Растение стоит → stellen.</div><div class="feedback"></div><button class="reveal hidden">Antwort zeigen</button><div class="hidden correct">Stell</div></div><button class="check">Prüfen</button></div></div></div><div class="footnav"><button class="prev">← Zurück</button><button class="next">Weiter →</button></div></section><section class="slide"><div class="eyebrow">05 · 8 min</div><h2>Hilf mir bitte!</h2>
+<p class="intro">Игра в парах: <b>A</b> просит, <b>B</b> делает.</p>
+<div class="scenario"><p><b>A</b> выбирает карточку и просит: <i>Häng bitte die Lichterkette ans Fenster!</i></p>
+<p><b>B</b> отвечает и говорит, что делает: <i>Okay! Ich hänge die Lichterkette ans Fenster.</i></p>
+<p>После трёх карточек меняемся ролями.</p></div>
+<div class="cards">
+<div class="card"><span class="die"><span class="dia die"></span><b>die</b> Lichterkette</span> <span class="arr">→</span> das Fenster</div>
+<div class="card"><span class="der"><span class="dia der"></span><b>der</b> Baum</span> <span class="arr">→</span> die Ecke</div>
+<div class="card"><span class="die"><span class="dia die"></span><b>die</b> Geschenke</span> <span class="arr">→</span> der Baum</div>
+<div class="card"><span class="das"><span class="dia das"></span><b>das</b> Bild</span> <span class="arr">→</span> die Wand</div>
+<div class="card"><span class="die"><span class="dia die"></span><b>die</b> Pflanze</span> <span class="arr">→</span> der Tisch</div>
+<div class="card"><span class="der"><span class="dia der"></span><b>der</b> Teppich</span> <span class="arr">→</span> das Sofa</div>
+</div>
+<div class="speaking"><p><b>Если хочется больше:</b> B сначала спорит: <i>Jetzt? Muss das sein?</i> — A: <i>Ja, bitte!</i> — B: <i>Na gut.</i></p>
+<div class="levels" data-one="Stell · Leg · Häng · an · auf · in · unter · vor · neben · bitte" data-two="A: Stell bitte … ! / Leg bitte … ! / Häng bitte … ! — B: Okay! Ich stelle … / Ich lege … / Ich hänge …" data-three="A: Stell bitte die Pflanze auf den Tisch! — B: Okay! Ich stelle die Pflanze auf den Tisch."></div></div>
+<textarea class="notes" placeholder="Notizen"></textarea><div class="footnav"><button class="prev">← Zurück</button><button class="next">Weiter →</button></div></section><section class="slide"><div class="eyebrow">06 · 4 min</div><h2>Und bei dir?</h2>
+<div class="speaking"><p><b>Sprich: Hast du im Dezember einen Weihnachtsbaum? Wo steht er? Welche Farbe haben die Kugeln?</b></p>
+<p class="muted">2–3 предложения. Если ёлки нет — расскажи, что у тебя стоит или висит в комнате зимой.</p>
+<div class="levels" data-one="der Weihnachtsbaum · die Kugeln · die Lichterkette · im Wohnzimmer · neben · vor · rot · gold · gemütlich" data-two="Bei mir steht der Baum … · Die Kugeln sind … · Am Fenster hängt …" data-three="Bei mir steht der Baum im Wohnzimmer neben dem Sofa. Die Kugeln sind rot und gold. Am Fenster hängt eine Lichterkette. Das ist sehr gemütlich!"></div></div>
+<div class="rule"><p><b>Ausdruck des Tages:</b> <b>Schöne Adventszeit!</b> — хорошего предрождественского времени (так говорят весь декабрь до Рождества).</p></div>
+<textarea class="notes" placeholder="Notizen"></textarea><div class="footnav"><button class="prev">← Zurück</button><button class="next">Weiter →</button></div></section>
+</main>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')), tabs=[].slice.call(document.querySelectorAll('.tab')), cur=0;
+  window.go=function(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){s.style.display=j===cur?'block':'none'});
+    tabs.forEach(function(t,j){t.classList.toggle('active',j===cur)});
+    window.scrollTo(0,0);
+  };
+  slides.forEach(function(s,j){
+    var p=s.querySelector('.prev'), n=s.querySelector('.next');
+    p.disabled=j===0; n.disabled=j===slides.length-1;
+    p.onclick=function(){go(j-1)}; n.onclick=function(){go(j+1)};
+  });
+
+  // answers: case, extra spaces, end punctuation and all apostrophe types are ignored
+  function norm(s){return String(s||'').toLowerCase().replace(/[\u2019\u2018\u0060\u00b4\u02bc\u2032]/g,"'").replace(/[.,!?;:]+/g,' ').replace(/\s+/g,' ').trim()}
+  window.normAnswer=norm;
+
+  document.querySelectorAll('.hint').forEach(function(b){b.onclick=function(){b.nextElementSibling.classList.toggle('hidden')}});
+  document.querySelectorAll('.reveal').forEach(function(b){b.onclick=function(){b.nextElementSibling.classList.remove('hidden')}});
+  document.querySelectorAll('.check').forEach(function(b){b.onclick=function(){
+    b.closest('.exercise').querySelectorAll('.question').forEach(function(q){
+      var inp=q.querySelector('.answer'), list=JSON.parse(inp.dataset.answers), v=inp.value.trim(),
+          f=q.querySelector('.feedback'), rev=q.querySelector('.reveal');
+      inp.classList.remove('ok','no');
+      if(!v){f.textContent='Сначала напиши ответ.';f.className='feedback bad';rev.classList.add('hidden');return}
+      var ok=list.some(function(a){return norm(a)===norm(v)});
+      inp.classList.add(ok?'ok':'no');
+      f.textContent=ok?'Richtig!':'Noch nicht. Попробуй ещё раз или открой ответ.';
+      f.className='feedback '+(ok?'good':'bad');
+      rev.classList.toggle('hidden',ok);
+      if(ok) q.querySelector('.correct').classList.add('hidden');
+    });
+    var ex=b.closest('.exercise'), all=ex.querySelector('.showall');
+    if(!all){all=document.createElement('button');all.className='showall';all.textContent='Alle Antworten zeigen';b.after(all);
+      all.onclick=function(){ex.querySelectorAll('.question').forEach(function(q){if(!q.querySelector('.reveal').classList.contains('hidden'))q.querySelector('.correct').classList.remove('hidden')})}}
+    all.classList.toggle('hidden',!ex.querySelector('.reveal:not(.hidden)'));
+  }});
+  function setTop(){document.documentElement.style.setProperty('--top',document.querySelector('.top').offsetHeight+'px')}
+  setTop(); window.addEventListener('resize',setTop);
+  document.querySelectorAll('.answer').forEach(function(i){i.setAttribute('autocomplete','off');i.setAttribute('spellcheck','false');i.setAttribute('autocapitalize','off')});
+
+  // word bank: shuffled on every load, never in answer order
+  document.querySelectorAll('.bank').forEach(function(bank){
+    var items=[].slice.call(bank.children);
+    for(var i=items.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1));var t=items[i];items[i]=items[k];items[k]=t}
+    items.forEach(function(x){bank.appendChild(x);x.onclick=function(){x.classList.toggle('used')}});
+  });
+
+  // three levels of support: in order; the example only after the student has said her own answer
+  var targets=[];
+  function mark(t){var h=t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});
+    targets.forEach(function(w){h=h.replace(new RegExp('\\b('+w.replace(/-/g,'\\-')+')\\b','gi'),'<span class="new">$1</span>')});return h}
+  document.querySelectorAll('.levels').forEach(function(box){
+    var sp=box.closest('.speaking'), out=document.createElement('div');
+    box.after(out);
+    var b1=btn('Wörter'), b2=btn('Satzanfänge'), tried=btn('✓ Ich habe geantwortet'), b3=btn('Beispiel');
+    tried.className='tried'; b2.disabled=true; b3.disabled=true;
+    [b1,b2,tried,b3].forEach(function(b){box.appendChild(b)});
+    function btn(t){var b=document.createElement('button');b.type='button';b.textContent=t;return b}
+    function show(label,text,cls){var d=document.createElement('div');d.className='level-box'+(cls?' '+cls:'');d.innerHTML='<span class="lab">'+label+'</span>'+text;out.appendChild(d)}
+    b1.onclick=function(){show('Wörter',mark(box.dataset.one));b1.disabled=true;b2.disabled=false};
+    b2.onclick=function(){show('Satzanfänge',mark(box.dataset.two));b2.disabled=true};
+    tried.onclick=function(){tried.disabled=true;b3.disabled=false};
+    b3.onclick=function(){show('Beispiel',mark(box.dataset.three));show('Jetzt du','Скажи свой вариант ещё раз — измени хотя бы две вещи (предмет, цену, мнение).','own');b3.disabled=true};
+  });
+
+  // one-click choice items: right answer in data-k
+  document.querySelectorAll('.choice').forEach(function(c){
+    var fb=document.createElement('div');fb.className='cfb';c.after(fb);
+    var slot=c.closest('.question') && c.closest('.question').querySelector('.slot');
+    c.querySelectorAll('button').forEach(function(b){b.type='button';b.onclick=function(){
+      var ok=b.dataset.v===c.dataset.k;
+      c.querySelectorAll('button').forEach(function(x){x.classList.remove('wrong')});
+      if(ok){b.classList.add('right');c.querySelectorAll('button').forEach(function(x){x.disabled=true});fb.className='cfb good';fb.textContent='Richtig! '+(c.dataset.why||'');if(slot){var before=(slot.previousSibling&&slot.previousSibling.textContent||'').trim();var v=b.dataset.v;if(/[!?.—]$/.test(before))v=v.charAt(0).toUpperCase()+v.slice(1);slot.textContent=v}}
+      else{b.classList.add('wrong');fb.className='cfb bad';fb.textContent='Noch nicht. Посмотри ещё раз.'}
+    }});
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>
