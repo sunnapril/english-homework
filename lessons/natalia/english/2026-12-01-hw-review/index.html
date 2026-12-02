@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natalia · HW review: Dogville and other surprises</title>
+<style>
+:root{
+  --bg:#eceef1; --card:#fbfaf7; --ink:#262c38; --muted:#6f7583; --line:#e1e2e6;
+  --accent:#56649a; --accent-soft:#eceef6; --good:#3c7a66; --good-soft:#e6f0ec;
+  --bad:#b3402a; --bad-soft:#fbebe6; --gold:#b7791f; --gold-soft:#fdf3e1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px 12px}
+.top h1{margin:0 auto 10px;font:700 21px/1.2 Georgia,"Times New Roman",serif;max-width:920px}
+.top h1 small{font:500 13px system-ui,sans-serif;color:var(--muted);margin-left:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:920px;margin:0 auto}
+.tab{background:#fdfcfa;border:1px solid var(--line);color:var(--ink);padding:8px 10px;border-radius:12px;font-size:14px;cursor:pointer;text-align:left;line-height:1.25}
+.tab .n{display:block;color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.08em}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab.active .n{color:#dde1ef}
+main{max-width:920px;margin:22px auto 80px;padding:0 16px}
+.slide{background:var(--card);padding:30px 34px;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px rgba(38,44,56,.04)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+h2{font:700 32px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 14px}
+h3{font:700 19px/1.3 system-ui,sans-serif;margin:22px 0 8px}
+.intro{font-size:18px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:15px}
+.hidden{display:none!important}
+button{font:inherit}
+.score{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#5b6898,#7380a8);color:#fbfaf7;border-radius:16px;padding:18px 22px;margin:6px 0 16px}
+.score b{font:800 54px/1 Georgia,serif}
+.score span{font-size:16px;line-height:1.4}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.areas span{background:var(--good-soft);color:var(--good);border-radius:999px;padding:5px 13px;font-size:15px;font-weight:600}
+.areas span::before{content:"✓ ";font-weight:800}
+.wins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.win{background:#fdfcfa;border:1px solid var(--line);border-left:4px solid var(--good);border-radius:0 12px 12px 0;padding:10px 14px}
+.win .ph{font:italic 18px/1.4 Georgia,serif}
+.win .ph b{font-style:normal;color:var(--good);background:var(--good-soft);padding:0 4px;border-radius:4px}
+.win small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
+.fixed{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fixed span{background:#fdfcfa;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15.5px}
+.fixed span b{color:var(--good)}
+.fm{border-bottom:1px solid var(--line);padding:14px 0}
+.fm .sent{font-size:19px;line-height:2.15}
+.num{display:inline-block;min-width:26px;font-weight:800;color:var(--accent)}
+.chunk{cursor:pointer;padding:2px 6px;border-radius:7px;border:1px dashed #c9d0de;background:#fdfcfa;margin:0 1px}
+.chunk:hover{border-color:#9aa6c2}
+.chunk.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.chunk.right{background:var(--good-soft);border-color:var(--good);color:var(--good);border-style:solid;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.answer{padding:9px 12px;font-size:16px;border:1px solid #c9d0de;border-radius:9px;background:#fdfcfa;min-width:0}
+.row .answer{flex:1;max-width:420px}
+.answer.ok{border-color:var(--good);background:var(--good-soft)}
+.answer.no{border-color:var(--bad);background:var(--bad-soft)}
+.hint,.reveal,.footnav button{cursor:pointer;padding:8px 13px;border-radius:9px;border:1px solid #c9d0de;background:#fdfcfa;color:var(--ink);font-size:14px}
+.helper{background:var(--gold-soft);padding:8px 12px;border-radius:8px;font-size:14.5px;margin-top:6px}
+.feedback{font-size:14.5px;margin-top:6px}
+.feedback.good{color:var(--good);font-weight:700}.feedback.bad{color:var(--bad);font-weight:700}
+.correct{color:var(--good);font-weight:700;font-size:15px;margin-top:4px}
+.reveal{border-color:var(--accent)!important;color:var(--accent)!important;font-weight:600;margin-top:6px}
+.check{cursor:pointer;margin-top:18px;padding:11px 20px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px}
+.got{display:inline-block;margin:18px 0 0 12px;color:var(--good);font-weight:800}
+.para{background:#fdfcfa;border:2px solid var(--good);border-radius:14px;padding:14px 18px;margin:18px 0 0;font:18px/1.6 Georgia,serif}
+.para small{display:block;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin-bottom:4px}
+.para b{color:var(--good)}
+.note{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 14px;margin:14px 0;font-size:15.5px}
+.note b{color:var(--accent)}
+.q{border-bottom:1px solid var(--line);padding:13px 0}
+.q .p{font-size:18px}
+.choice{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.choice button{cursor:pointer;background:#fdfcfa;border:1px solid #c9d0de;border-radius:9px;padding:6px 13px;font-weight:600}
+.choice button.right{background:var(--good);border-color:var(--good);color:#fff}
+.choice button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 6px}
+.rule div{background:#fdfcfa;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.rule div b.f{display:block;font:700 20px Georgia,serif;color:var(--accent)}
+.rule i b{color:var(--accent);font-style:normal}
+.bank{display:flex;gap:8px;flex-wrap:wrap;margin:12px -8px 6px;padding:10px 8px;position:sticky;top:var(--top,120px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bank span{border:1px solid var(--accent);color:var(--accent);font-weight:600;padding:5px 14px;border-radius:999px;cursor:pointer;background:#fdfcfa}
+.bank span.used{text-decoration:line-through;color:#a3abbd;border-color:#d5dae5;background:#f3f5f9;font-weight:400}
+.gq{border-bottom:1px solid var(--line);padding:14px 0}
+.gq .p{font-size:18px;margin-bottom:6px}
+.footnav{display:flex;justify-content:space-between;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.footnav button:disabled{visibility:hidden}
+@media(max-width:680px){.slide{padding:20px 16px}.tabs{grid-template-columns:1fr 1fr}.wins,.rule{grid-template-columns:1fr}h2{font-size:26px}.score b{font-size:42px}}
+.fm .why{display:none;margin-top:6px;font-size:.92rem;color:#4b5263;background:#f3f4f8;border-radius:8px;padding:8px 10px}
+.fm.done .why,.fm .correct:not(.hidden)~.why{display:block}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <h1>Dogville and other surprises <small>Natalia · HW review · 1 December</small></h1>
+  <nav class="tabs">
+    <button class="tab" onclick="go(0)"><span class="n">01</span>What went well</button>
+    <button class="tab" onclick="go(1)"><span class="n">02</span>Your sentences</button>
+    <button class="tab" onclick="go(2)"><span class="n">03</span>Very or absolutely?</button>
+    <button class="tab" onclick="go(3)"><span class="n">04</span>Bring the words back</button>
+  </nav>
+</header>
+<main>
+
+<section class="slide">
+  <div class="eyebrow">01 · 3 min</div>
+  <h2>What went well</h2>
+  <div class="score"><b>19 / 19</b><span>Homework “Unexpected Results”:<br>words, Fix it and Say it another way all correct.</span></div>
+  <div class="areas"><span>Repair Café words 8/8</span><span>Fix it 6/6</span><span>Say it another way 5/5</span><span>Listening: you checked your guesses correctly</span><span>A review of Dogville</span></div>
+
+  <h3>Expressions you used correctly</h3>
+  <div class="wins">
+    <div class="win"><div class="ph">The museum is <b>within walking distance</b> of our hotel.</div><small>recalled without a word bank</small></div>
+    <div class="win"><div class="ph">At the premiere, the actress <b>had on</b> a long red dress.</div><small>a natural way to say “was wearing”</small></div>
+    <div class="win"><div class="ph">the story <b>ended well</b> · <b>It's a pity!</b> · I was going to <b>buy</b></div><small>all your Fix it corrections are right</small></div>
+    <div class="win"><div class="ph"><b>I didn't see that coming!</b></div><small>a phrase from the lesson, in exactly the right place</small></div>
+    <div class="win"><div class="ph">I'd recommend it to people who appreciate <b>thought-provoking</b> films.</div><small>a strong, precise ending to a review</small></div>
+  </div>
+
+  <h3>Your review</h3>
+  <p class="muted">Your review of <i>Dogville</i> is clear and alive: what it is about, what you expected, what really happened and who should watch it. And you looked for the exact word you needed («безотказная»). That's how a good writer works.</p>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · 12 min</div>
+  <h2>Your sentences</h2>
+  <p class="intro">These sentences are from your homework. In each line, <b>click the part with the mistake</b>, then write the correct version. After a correct fix you'll see <b>why</b>.</p>
+  <div class="exercise">
+    <div class="fm" data-bad="0" data-answers='["Today&#39;s topic is", "Today’s topic is", "The topic today is"]'>
+      <div class="sent"><span class="num">1</span><span class="chunk" data-i="0">Today topic is</span> <span class="chunk" data-i="1">“Famous world record breakers”.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">whose topic? → today + &#x27;s</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">Today&#x27;s topic is</div>
+      <div class="why"><b>Why:</b> We say <b>today's</b> topic, <b>yesterday's</b> news, <b>this week's</b> homework: <b>'s</b> shows that the topic belongs to today.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["he has been", "he&#39;s been"]'>
+      <div class="sent"><span class="num">2</span><span class="chunk" data-i="0">Since he stopped fighting,</span> <span class="chunk" data-i="1">he was</span> <span class="chunk" data-i="2">very successful as an actor.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">since → which tense?</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">he has been</div>
+      <div class="why"><b>Why:</b> With <b>since</b> (from then until now) we use the present perfect: <i>Since he stopped fighting, he <b>has been</b> very successful.</i> Remember the question in the homework: <i>What <b>has</b> he <b>done</b> since?</i></div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["a TV cook", "a TV chef", "the host of a TV cookery show", "a TV cookery show host"]'>
+      <div class="sent"><span class="num">3</span><span class="chunk" data-i="0">He was a musician, an actor and even</span> <span class="chunk" data-i="1">a TV-cooker.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">a person who cooks</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">a TV cook</div>
+      <div class="why"><b>Why:</b> A <b>cooker</b> is a machine in the kitchen (плита). A person who cooks is a <b>cook</b> or a <b>chef</b>: <i>a TV cook</i>, <i>the host of a TV cookery show</i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["too obliging", "a pushover", "too kind to say no"]'>
+      <div class="sent"><span class="num">4</span><span class="chunk" data-i="0">She is unprotected, compassionate and</span> <span class="chunk" data-i="1">trouble-free.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">безотказная</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">too obliging</div>
+      <div class="why"><b>Why:</b> <b>trouble-free</b> is about things that never break: <i>a trouble-free car</i>. For a person who agrees to everything: <b>too obliging</b>, <b>she can't say no to anyone</b>, or informal <b>a pushover</b>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["all the people in the village are", "everyone in the village is", "all the villagers are", "everybody in the village is"]'>
+      <div class="sent"><span class="num">5</span><span class="chunk" data-i="0">Nobody helped her, because</span> <span class="chunk" data-i="1">all people in the village are</span> <span class="chunk" data-i="2">liars.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">a specific group needs “the”</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">all the villagers are</div>
+      <div class="why"><b>Why:</b> <b>All people</b> = all people in the world. For a specific group: <b>all <u>the</u> people in the village</b>, <b>all the villagers</b>, or <b>everyone in the village</b> + singular verb: <i>everyone <b>is</b></i>.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["hypocrites"]'>
+      <div class="sent"><span class="num">6</span><span class="chunk" data-i="0">They are liars and</span> <span class="chunk" data-i="1">jesuits.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">лицемеры</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">hypocrites</div>
+      <div class="why"><b>Why:</b> In English, <i>Jesuits</i> are only members of a Catholic order. The Russian figurative «иезуиты» = <b>hypocrites</b>: people who say one thing and do another.</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["unexpected"]'>
+      <div class="sent"><span class="num">7</span><span class="chunk" data-i="0">And the end was absolutely</span> <span class="chunk" data-i="1">unexpecting!</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">-ed or -ing?</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">unexpected</div>
+      <div class="why"><b>Why:</b> <b>unexpected</b> = нежданный, неожиданный. There is no adjective <i>unexpecting</i> in this meaning. Natural: <i>The ending was <b>completely unexpected</b>.</i></div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["highly theatrical", "very theatrical", "really theatrical"]'>
+      <div class="sent"><span class="num">8</span><span class="chunk" data-i="0">The film is</span> <span class="chunk" data-i="1">absolutely theatrical.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">absolutely + only “extreme” adjectives</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">highly theatrical</div>
+      <div class="why"><b>Why:</b> <b>absolutely</b> goes with extreme adjectives: <i>absolutely amazing, absolutely terrible</i>. With ordinary adjectives use <b>very</b>, <b>really</b> or <b>highly</b>: <i>highly theatrical</i> (a phrase from our lesson).</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["put off"]'>
+      <div class="sent"><span class="num">9</span><span class="chunk" data-i="0">Because of the heavy snow, we had to</span> <span class="chunk" data-i="1">put out</span> <span class="chunk" data-i="2">our trip to Kazan.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">= move to a later date</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">put off</div>
+      <div class="why"><b>Why:</b> <b>put off</b> = move to a later time (отложить): <i>We put off the trip.</i> <b>put out</b> = stop a fire or a cigarette (потушить): <i>Please put out your cigarette.</i> In the 20 November homework you used <i>put off</i> correctly!</div>
+    </div>
+    <div class="fm" data-bad="1" data-answers='["pampering"]'>
+      <div class="sent"><span class="num">10</span><span class="chunk" data-i="0">After a long week at work, I booked a spa day. A bit of</span> <span class="chunk" data-i="1">pumpering</span> <span class="chunk" data-i="2">is exactly what I need.</span></div>
+      <div class="row"><input class="answer fix" placeholder="Correct version"><button class="hint">Hint</button></div><div class="helper hidden">spelling: p-a-m-p</div>
+      <div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">pampering</div>
+      <div class="why"><b>Why:</b> The verb is <b>pamper</b> (баловать): <i>pamper yourself</i>, <i>a bit of <b>pampering</b></i>.</div>
+    </div>
+    <button class="check fmcheck">Check</button>
+    <div class="para hidden" id="para"><small>Your review, polished</small>Let's talk about the film <i>Dogville</i> by Lars von Trier. The main character is a woman. She <b>arrives</b> in a small village and <b>starts living</b> there. She is unprotected, compassionate and <b>too obliging</b>: she <b>can't say no to anyone</b>, and she needs help. At first I thought that she would find someone to help her, but no: nobody helped her, because <b>all the villagers are</b> liars and <b>hypocrites</b>. I didn't see that coming! And the <b>ending</b> was <b>completely unexpected</b>. The film is <b>highly theatrical</b>. I'd recommend it to people who appreciate thought-provoking films.</div>
+    <div class="hidden" id="after"><div class="note"><b>Also:</b> she <i>appears</i> in a village → she <b>arrives</b> in a village (appear = suddenly become visible) · <i>the end</i> of a film → <b>the ending</b> (the way the story finishes).</div></div>
+  </div>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">03 · 5 min</div>
+  <h2>Very or absolutely?</h2>
+  <div class="rule">
+    <div><b class="f">very / really</b>+ ordinary adjectives<br><i>very good, very tired, very long, very theatrical</i></div>
+    <div><b class="f">absolutely / really</b>+ extreme adjectives<br><i>absolutely amazing, absolutely exhausted, absolutely brilliant</i></div>
+  </div>
+  <div class="exercise">
+    <div class="q" data-k="absolutely" data-why="Amazing is an extreme adjective: absolutely amazing."><div class="p">1. The ending was ___ amazing: nobody in the cinema moved.</div><div class="choice"><button>very</button><button>absolutely</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="very" data-why="Long is an ordinary adjective: very long."><div class="p">2. The film is ___ long: almost three hours.</div><div class="choice"><button>absolutely</button><button>very</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="absolutely" data-why="Brilliant is extreme: absolutely brilliant."><div class="p">3. The actors were ___ brilliant.</div><div class="choice"><button>absolutely</button><button>very</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="very" data-why="Small is ordinary: very small (but absolutely tiny)."><div class="p">4. The village in the film is ___ small.</div><div class="choice"><button>very</button><button>absolutely</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="absolutely" data-why="Exhausted = extremely tired: absolutely exhausted."><div class="p">5. After the twelve-hour flight I was ___ exhausted.</div><div class="choice"><button>very</button><button>absolutely</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="absolutely" data-why="Tiny = extremely small: absolutely tiny."><div class="p">6. Her flat is ___ tiny: one room and a kitchen.</div><div class="choice"><button>absolutely</button><button>very</button></div><div class="feedback"></div></div>
+    <div class="q" data-k="very" data-why="Interesting is ordinary: very interesting (but absolutely fascinating)."><div class="p">7. The play is ___ interesting.</div><div class="choice"><button>absolutely</button><button>very</button></div><div class="feedback"></div></div>
+  </div>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">04 · 5 min</div>
+  <h2>Bring the words back</h2>
+  <p class="intro">Words from your homework, in new sentences. <b>One phrase is extra.</b> Tap a phrase in the bank when you use it.</p>
+  <div class="bank"><span>pampering</span><span>put off</span><span>takes up</span><span>refund</span><span>can&#x27;t say no</span><span>gain confidence</span><span>put out</span><span>turned out</span></div>
+  <div class="exercise">
+    <div class="gq"><div class="p"><span class="num">1</span>After three months at the speaking club, she began to ___ and now speaks without notes.</div><div class="row"><input class="answer" data-answers='["gain confidence"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">gain + c…</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">gain confidence</div></div>
+    <div class="gq"><div class="p"><span class="num">2</span>I thought the shop was closed on Sundays, but it ___ that it&#x27;s open every day.</div><div class="row"><input class="answer" data-answers='["turned out"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">t… o… = we found out later</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">turned out</div></div>
+    <div class="gq"><div class="p"><span class="num">3</span>Our new sofa ___ half of the living room.</div><div class="row"><input class="answer" data-answers='["takes up"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">t… u… = uses space</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">takes up</div></div>
+    <div class="gq"><div class="p"><span class="num">4</span>The meeting was ___ until next week because the director was ill.</div><div class="row"><input class="answer" data-answers='["put off"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">moved to a later date</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">put off</div></div>
+    <div class="gq"><div class="p"><span class="num">5</span>Please ___ your cigarette: you can&#x27;t smoke on the platform.</div><div class="row"><input class="answer" data-answers='["put out"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">stop it burning</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">put out</div></div>
+    <div class="gq"><div class="p"><span class="num">6</span>A massage, a face mask and a long bath: a bit of ___ after a hard week.</div><div class="row"><input class="answer" data-answers='["pampering"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">баловство, забота о себе</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">pampering</div></div>
+    <div class="gq"><div class="p"><span class="num">7</span>My neighbour ___: she agrees to every favour, even when she&#x27;s exhausted.</div><div class="row"><input class="answer" data-answers='["can&#39;t say no", "can&#39;t say no to anyone"]' placeholder="Type your answer"><button class="hint">Hint</button></div><div class="helper hidden">безотказная</div><div class="feedback"></div><button class="reveal hidden">Show correct answer</button><div class="correct hidden">can&#x27;t say no</div></div>
+    <button class="check gcheck">Check</button>
+  </div>
+  <div class="footnav"><button class="prev">← Previous</button><button class="next">Next →</button></div>
+</section>
+
+</main>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')), tabs=[].slice.call(document.querySelectorAll('.tab'));
+  window.go=function(i){i=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){s.style.display=j===i?'block':'none'});tabs.forEach(function(t,j){t.classList.toggle('active',j===i)});window.scrollTo(0,0)};
+  slides.forEach(function(s,j){var p=s.querySelector('.prev'),n=s.querySelector('.next');p.disabled=j===0;n.disabled=j===slides.length-1;p.onclick=function(){go(j-1)};n.onclick=function(){go(j+1)}});
+  function setTop(){document.documentElement.style.setProperty('--top',document.querySelector('.top').offsetHeight+'px')}setTop();addEventListener('resize',setTop);
+  function norm(s){return String(s||'').toLowerCase().replace(/[’‘`´ʼ′]/g,"'").replace(/[.,!?;:"“”]+/g,' ').replace(/\s+/g,' ').trim()}
+  function match(list,v){return list.some(function(a){return norm(a)===norm(v)})}
+  function fb(f,ok,t){f.textContent=t;f.className='feedback '+(ok?'good':'bad')}
+  function got(btn,ok,all){var g=btn.parentNode.querySelector('.got');if(!g){g=document.createElement('span');g.className='got';btn.after(g)}g.textContent='Got: '+ok+' / '+all+(ok===all?' 🎉':'')}
+  document.querySelectorAll('.hint').forEach(function(b){b.onclick=function(){b.closest('.fm,.gq').querySelector('.helper').classList.toggle('hidden')}});
+  document.querySelectorAll('.reveal').forEach(function(b){b.onclick=function(){b.nextElementSibling.classList.remove('hidden')}});
+  document.querySelectorAll('input').forEach(function(i){i.setAttribute('autocomplete','off');i.setAttribute('spellcheck','false');i.setAttribute('autocapitalize','off')});
+  document.querySelectorAll('.fm').forEach(function(q){q.querySelectorAll('.chunk').forEach(function(c){c.onclick=function(){
+    if(q.classList.contains('done'))return;q.querySelectorAll('.chunk').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');q.querySelector('.fix').focus()}})});
+  document.querySelector('.fmcheck').onclick=function(){var b=this,qs=document.querySelectorAll('.fm'),ok=0;
+    qs.forEach(function(q){if(q.classList.contains('done')){ok++;return}
+      var sel=q.querySelector('.chunk.sel'),inp=q.querySelector('.fix'),f=q.querySelector('.feedback'),rev=q.querySelector('.reveal');inp.classList.remove('ok','no');
+      if(!sel){fb(f,false,'Click the part with the mistake first.');rev.classList.add('hidden');return}
+      if(+sel.dataset.i!==+q.dataset.bad){fb(f,false,'This part is fine. The mistake is somewhere else.');rev.classList.remove('hidden');return}
+      if(!inp.value.trim()){fb(f,false,'Right place! Now write the correct version.');rev.classList.add('hidden');return}
+      if(match(JSON.parse(q.dataset.answers),inp.value)){ok++;inp.classList.add('ok');fb(f,true,'Found and fixed!');sel.classList.remove('sel');sel.classList.add('right');sel.textContent=inp.value.trim();q.classList.add('done');rev.classList.add('hidden')}
+      else{inp.classList.add('no');fb(f,false,'Right place, but not the right fix yet.');rev.classList.remove('hidden')}});
+    got(b,ok,qs.length);if(ok===qs.length){document.getElementById('para').classList.remove('hidden');document.getElementById('after').classList.remove('hidden')}};
+  document.querySelectorAll('.q').forEach(function(q){q.querySelectorAll('.choice button').forEach(function(b){b.onclick=function(){
+    if(q.classList.contains('done'))return;var f=q.querySelector('.feedback');
+    if(b.textContent===q.dataset.k){b.classList.add('right');q.classList.add('done');fb(f,true,'Correct. '+q.dataset.why)}else{b.classList.add('wrong');fb(f,false,'Not quite. Try again.')}}})});
+  document.querySelectorAll('.bank span').forEach(function(s){s.onclick=function(){s.classList.toggle('used')}});
+  document.querySelector('.gcheck').onclick=function(){var b=this,qs=document.querySelectorAll('.gq'),ok=0;
+    qs.forEach(function(q){var inp=q.querySelector('.answer'),v=inp.value.trim(),f=q.querySelector('.feedback'),rev=q.querySelector('.reveal');inp.classList.remove('ok','no');
+      if(!v){fb(f,false,'Write your answer first.');return}
+      var y=match(JSON.parse(inp.dataset.answers),v);inp.classList.add(y?'ok':'no');fb(f,y,y?'Correct!':'Not yet. Try again or show the answer.');rev.classList.toggle('hidden',y);if(y)ok++});
+    got(b,ok,qs.length)};
+  go(0);
+})();
+</script>
+
+</body>
+</html>
