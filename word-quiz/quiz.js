@@ -295,7 +295,8 @@ const RKEY = 'pq-record:' + location.pathname;
 let game = null;
 function newBoard(pool) {
   const de = /^de/i.test(meta.LANG || '');
-  const byTopic = sets.map(s => ({ name: s.name, words: shuffle(pool.filter(i => i.set === s.name)) })).filter(t => t.words.length >= 3);
+  // more than 5 topics chosen: every new board takes 5 of them at random
+  const byTopic = shuffle(sets.map(s => ({ name: s.name, words: shuffle(pool.filter(i => i.set === s.name)) })).filter(t => t.words.length >= 3));
   const cols = [];
   byTopic.forEach(t => { if (cols.length < 5) cols.push({ name: t.name, words: t.words.slice(0, 5) }); });
   // few topics chosen: a big topic gives a second column
