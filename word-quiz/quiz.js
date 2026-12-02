@@ -114,7 +114,8 @@ const modes = () => [
   { id: 'explain', t: 'Word → explain', s: 'Say what it means and make a sentence. Then check.' },
 ].concat(all.filter(i => i.img).length >= 4 ? [{ id: 'picture', t: 'Picture → word', s: 'Look at the picture. Choose the word.' },
   { id: 'picturetype', t: 'Picture → type', s: /^de/i.test(meta.LANG || '') ? 'Look at the picture. Type the word (nouns with der / die / das).' : 'Look at the picture. Type the word.' }] : [])
-  .concat(allWF.length >= 4 ? [{ id: 'wordform', t: 'Word formation', s: 'Change the word in CAPITALS so that it fits the sentence.' }] : []);
+  .concat(allWF.length >= 4 ? [{ id: 'wordform', t: 'Word formation', s: 'Change the word in CAPITALS so that it fits the sentence.' }] : [])
+  .concat(all.length >= 9 ? [{ id: 'board', t: 'Game board', s: 'Pick a topic and points (100–500). Harder questions bring more points. Play for your record.' }] : []);
 
 // "Choose topics" starts closed on every page load; stays open while the teacher is picking topics
 let topicsOpen = false;
@@ -144,6 +145,7 @@ function home() {
   app.querySelector('#ru').onchange = e => { settings.ru = e.target.checked; save(); };
   const unhide = app.querySelector('#unhide'); if (unhide) unhide.onclick = () => { known.clear(); saveKnown(); home(); };
   app.querySelector('#go').onclick = () => {
+    if (settings.mode === 'board') { newBoard(pool); return; }
     let list = shuffle(pool);
     if (settings.mode === 'picture' || settings.mode === 'picturetype') list = list.filter(i => i.img);
     if (settings.mode === 'gap') list = list.filter(i => i.example);
@@ -155,7 +157,9 @@ function home() {
 // ---------- round ----------
 let round;
 function start(list, pool) { round = { list, pool, i: 0, good: 0, missed: [] }; card(); }
-function progress() { const r = round; return `<div class="bar"><span style="width:${100 * r.i / r.list.length}%"></span></div><div class="top"><button type="button" class="link" id="home">✕ Stop</button><span>${r.i + 1} / ${r.list.length}</span><span>✓ ${r.good}</span></div>${r.i ? '<button type="button" class="link prevbtn" id="prev">◂ Previous words</button><div id="prevbox"></div>' : ''}`; }
+function progress() { const r = round;
+  if (r.board) return `<div class="top"><button type="button" class="link" id="home">◂ Back to the board</button><span>${esc(r.colName)} · ${r.pts}</span><span>★ ${game.score}</span></div>`;
+  return `<div class="bar"><span style="width:${100 * r.i / r.list.length}%"></span></div><div class="top"><button type="button" class="link" id="home">✕ Stop</button><span>${r.i + 1} / ${r.list.length}</span><span>✓ ${r.good}</span></div>${r.i ? '<button type="button" class="link prevbtn" id="prev">◂ Previous words</button><div id="prevbox"></div>' : ''}`; }
 function after(it) {
   return afterInner(it) + `<button type="button" class="link knowbtn${known.has(keyOf(it)) ? ' on' : ''}" data-k="${esc(keyOf(it))}">${esc(knowLabel(keyOf(it)))}</button>`;
 }
@@ -164,9 +168,9 @@ function afterInner(it) {
   return `<div class="after"><p><b>${esc(it.word)}</b> — ${esc(it.meaning)}</p>${it.example ? `<p class="ex">${esc(it.example).replace('___', `<u>${esc(it.answers[it.answers.length > 1 ? 1 : 0])}</u>`)}</p>` : ''}${settings.ru && it.ru ? `<p class="ruline">${esc(it.ru)}</p>` : ''}</div>`;
 }
 function result(ok, it) { if (ok) round.good++; else if (!round.missed.includes(it)) round.missed.push(it); }
-function next() { round.i++; round.i < round.list.length ? card() : finish(); }
+function next() { if (round.board) { boardDone(); return; } round.i++; round.i < round.list.length ? card() : finish(); }
 function bindCommon() {
-  app.querySelector('#home').onclick = home;
+  app.querySelector('#home').onclick = round.board ? showBoard : home;
   const pb = app.querySelector('#prev');
   // look back at the last words without leaving the current card
   if (pb) pb.onclick = () => { const box = app.querySelector('#prevbox'); if (box.innerHTML) { box.innerHTML = ''; pb.textContent = '◂ Previous words'; return; }
@@ -175,7 +179,7 @@ function bindCommon() {
 }
 
 function card() {
-  const it = round.list[round.i], mode = settings.mode;
+  const it = round.list[round.i], mode = round.qmode || settings.mode;
   if (mode === 'choose' || mode === 'picture') {
     const others = []; shuffle(round.pool).forEach(x => { if (others.length < 3 && x !== it && !sameMeaning(x, it) && !others.some(o => sameMeaning(o, x))) others.push(x); });
     const opts = shuffle([it, ...others]);
@@ -244,8 +248,9 @@ function card() {
     // show how many words are missing, so it is clear whether one word or a phrase is needed
     const target = it.answers[it.answers.length > 1 ? 1 : 0], nw = target.trim().split(/\s+/).length, wl = nw === 1 ? '1 word' : nw + ' words';
     inp.placeholder = wl; inp.style.minWidth = Math.min(15, 4 + nw * 3.2) + 'em';
-    app.querySelector('#hint').onclick = () => { app.querySelector('#hintbox').innerHTML = `<p class="muted">${esc(it.meaning)}</p>`; };
-    app.querySelector('#letter').onclick = () => { inp.placeholder = target[0] + '… (' + wl + ')'; inp.focus(); };
+    if (round.nohint) { app.querySelector('#hint').remove(); app.querySelector('#letter').remove(); }
+    else app.querySelector('#hint').onclick = () => { app.querySelector('#hintbox').innerHTML = `<p class="muted">${esc(it.meaning)}</p>`; };
+    if (!round.nohint) app.querySelector('#letter').onclick = () => { inp.placeholder = target[0] + '… (' + wl + ')'; inp.focus(); };
     let done = false;
     const check = () => {
       if (done) return; if (!inp.value.trim()) { inp.focus(); return; }
@@ -283,6 +288,67 @@ function finish() {
        : `<p class="okmsg">Every word right! 🎉</p><button type="button" class="go" id="home">Back to the start</button>`) + '</section>';
   app.querySelector('#home').onclick = home;
   const again = app.querySelector('#again'); if (again) again.onclick = () => start(shuffle(r.missed), r.pool);
+}
+// ---------- game board (Jeopardy-style) ----------
+// columns = chosen topics, rows = 100–500 points; harder question types give more points; the best score is kept in this browser
+const RKEY = 'pq-record:' + location.pathname;
+let game = null;
+function newBoard(pool) {
+  const de = /^de/i.test(meta.LANG || '');
+  const byTopic = sets.map(s => ({ name: s.name, words: shuffle(pool.filter(i => i.set === s.name)) })).filter(t => t.words.length >= 3);
+  const cols = [];
+  byTopic.forEach(t => { if (cols.length < 5) cols.push({ name: t.name, words: t.words.slice(0, 5) }); });
+  // few topics chosen: a big topic gives a second column
+  byTopic.forEach(t => { if (cols.length < 5 && t.words.length >= 8) cols.push({ name: t.name + ' · II', words: t.words.slice(5, 10) }); });
+  if (cols.length < 2) { alert('Choose topics with more words (at least 2 columns of 3 words).'); return; }
+  cols.forEach(c => {
+    const left = c.words.slice(), take = f => { const k = left.findIndex(f); return k >= 0 ? left.splice(k, 1)[0] : left.shift(); };
+    const plan = [
+      [100, w => w.img, w => w.img ? 'picture' : 'choose'],
+      [200, () => true, () => 'choose'],
+      [300, w => w.example, w => w.example ? 'gap' : 'choose'],
+      [400, w => (de && w.img) || w.example, w => de && w.img ? 'picturetype' : (w.example ? 'gap' : 'choose')],
+      [500, w => w.example, w => w.example ? 'gap500' : 'choose'],
+    ];
+    c.tiles = plan.slice(0, c.words.length).map(([pts, pref, mode]) => { const it = take(pref); return { pts, it, mode: mode(it), state: '' }; });
+  });
+  let record = 0; try { record = +localStorage.getItem(RKEY) || 0; } catch (e) {}
+  game = { cols, score: 0, record, pool, missed: [], max: cols.reduce((a, c) => a + c.tiles.reduce((b, t) => b + t.pts, 0), 0) };
+  showBoard();
+}
+function showBoard() {
+  keys = null;
+  const g = game, left = g.cols.some(c => c.tiles.some(t => !t.state));
+  if (!left) { boardEnd(); return; }
+  const rows = Math.max(...g.cols.map(c => c.tiles.length));
+  app.innerHTML = `<section class="card board-wrap"><div class="top"><button type="button" class="link" id="quit">✕ Stop</button><span>★ ${g.score} / ${g.max}</span><span>Record: ${g.record}</span></div>
+    <div class="board" style="grid-template-columns:repeat(${g.cols.length},minmax(0,1fr))">${g.cols.map(c => `<div class="bhead" lang="${esc((meta.LANG || 'en').slice(0, 2))}">${esc(c.name)}</div>`).join('')}
+    ${Array.from({ length: rows }, (_, r) => g.cols.map((c, ci) => { const t = c.tiles[r]; if (!t) return '<div></div>';
+      return `<button type="button" class="tile ${t.state}" data-c="${ci}" data-r="${r}"${t.state ? ' disabled' : ''}>${t.state === 'ok' ? '✓' : t.state === 'no' ? '✗' : t.pts}</button>`; }).join('')).join('')}</div>
+    <p class="muted">Pick a square. 100: easy · 500: hard, no hints.</p><button type="button" class="soft" id="endg">Finish the game</button></section>`;
+  app.querySelector('#quit').onclick = home;
+  app.querySelector('#endg').onclick = boardEnd;
+  app.querySelectorAll('.tile:not([disabled])').forEach(b => b.onclick = () => {
+    const c = g.cols[+b.dataset.c], t = c.tiles[+b.dataset.r];
+    round = { list: [t.it], pool: g.pool, i: 0, good: 0, missed: [], board: true, tile: t, colName: c.name, pts: t.pts,
+      qmode: t.mode === 'gap500' ? 'gap' : t.mode, nohint: t.mode === 'gap500' };
+    card();
+  });
+}
+function boardDone() {
+  const t = round.tile, ok = round.good > 0;
+  t.state = ok ? 'ok' : 'no';
+  if (ok) game.score += t.pts; else game.missed.push(t.it);
+  showBoard();
+}
+function boardEnd() {
+  const g = game, rec = g.score > g.record;
+  if (rec) { g.record = g.score; try { localStorage.setItem(RKEY, String(g.score)); } catch (e) {} }
+  app.innerHTML = `<section class="card"><h2>★ ${g.score} / ${g.max}</h2>${rec && g.score ? '<p class="okmsg">New record! 🎉</p>' : `<p class="muted">Record: ${g.record}</p>`}`
+    + (g.missed.length ? `<p>Words to practise again:</p><ul class="missed">${g.missed.map(it => `<li><b>${esc(it.word)}</b> — ${esc(it.meaning)}${settings.ru && it.ru ? ` <span class="ruline">· ${esc(it.ru)}</span>` : ''}</li>`).join('')}</ul>` : '')
+    + `<div class="row"><button type="button" class="go" id="again">New board ▸</button><button type="button" class="soft" id="home">Back to the start</button></div></section>`;
+  app.querySelector('#home').onclick = home;
+  app.querySelector('#again').onclick = () => newBoard(g.pool);
 }
 let keys = null;
 document.addEventListener('keydown', e => { if (keys) keys(e); });
