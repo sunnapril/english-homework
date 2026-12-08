@@ -15,7 +15,7 @@ For every individual homework, check that the confirmed **due date is visible at
 - Every merge to `main` = one production deploy = **15 Netlify credits**. Deploy previews are free.
 - Work on a branch → PR → check on the deploy preview → **merge only after Irina writes «публикуй»**.
 - Before every production release, reconcile the full list of approved but unpublished materials (including lessons and catalog changes), show it to Irina, and ask which to include in a single release. Approval of a page is not approval to publish; do not silently narrow the package. Keep anything deferred on the list.
-- Preview links (`deploy-preview-…`) are visible only to Irina; students get `https://irina-english-homework.netlify.app/…` links only.
+- Send Deploy Preview links to Irina for review; do not assume the links or preview branch are private. Check visibility before staging. Students get verified `https://irina-english-homework.netlify.app/…` links only.
 - Publish only materials Irina approved. Natalia: no personal homework pages (her choice), but Irina sends her the universal reading pages (`homework/reading/…`, from 31.10.2026); her word-practice quiz `/word-quiz/natalia/` was requested by Irina on 29.10.2026. Her lesson pages ARE published (`lessons/natalia/english/<date>-<topic>/`, row in Adults Books → Lesson Materials) — Irina's decision 10.11.2026. Video for Natalia: prefer RUTUBE (no VPN needed), e.g. Empower class videos in the playlist https://rutube.ru/plst/701360/ (Irina 24.11.2026). Do not change teaching content;
   technical fixes are fine but must be named in the report.
 
