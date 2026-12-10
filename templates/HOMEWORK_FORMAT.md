@@ -42,7 +42,7 @@ PROMPT: What should they have done differently?
 - `LAYOUT: slides` — lesson look: each `##` section becomes a slide with clickable tabs at the top and a “Next” button (use for lesson pages and tests done in class).
 - `SEND: no` — lesson page: no “Send answers” box, nothing goes to the results table (checking still works).
 - `UI: ru` — buttons and messages in Russian (beginners; the tasks stay in the target language). `LANG: de` — German answers: ä/ae, ö/oe, ü/ue, ß/ss count as the same.
-- `TITLE:` big heading on the page. `TAG:` and `INTRO:` are optional.
+- `TITLE:` big heading on the page. For individual homework, put the confirmed due date in the visible `TAG:` or immediately below the title, as well as in the student menu card. Check the rendered page: a date only in `HOMEWORK:` does not count. Keep the existing results ID unchanged when adding a visible date to a published page. `INTRO:` is optional. See the [release checklist](../docs/TEACHING_MATERIALS.md#2-срок-сдачи-обязательная-проверка).
 
 **Each section starts with `## Title`**, then:
 - `TYPE:` `gap` (student types the answer), `choose` (drop-down list), `open` (written answer), `info` (text only), `fix` (find the mistake: the sentence itself is editable, the student corrects it in place; after ` = ` write the whole correct sentence). `order` (put events in order: the student taps the cards one by one and they line up in that order; after ` = ` write the correct position, e.g. `3. Wednesday opens a book. = 2`; the positions must be 1–N, each once). Use `order` instead of `gap` for story-order tasks.
