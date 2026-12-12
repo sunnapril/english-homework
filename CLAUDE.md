@@ -5,11 +5,17 @@ Teacher: Irina (Russian-speaking; not a programmer). Talk to her in Russian, bri
 Whenever she must do something herself (Apps Script, Netlify, Google Sheets), give numbered steps with exact
 button names and what she should see after each step.
 
+## Start here: teaching-material standards
+
+Read [the detailed lesson, homework and publication checklist](docs/TEACHING_MATERIALS.md) before preparing or releasing new work. Compare the latest published material for the same student, not only the generic template.
+
+For every individual homework, check that the confirmed **due date is visible at the top of the rendered page and in the student's menu card**. The assignment date is not the due date. If the date is not confirmed or the two dates disagree, stop that item before release and resolve it. A date inside the results label alone is not sufficient.
+
 ## Publishing (money matters)
 - Every merge to `main` = one production deploy = **15 Netlify credits**. Deploy previews are free.
 - Work on a branch → PR → check on the deploy preview → **merge only after Irina writes «публикуй»**.
-- Collect everything that is ready into **one** merge. Never publish piecemeal without asking.
-- Preview links (`deploy-preview-…`) are visible only to Irina; students get `https://irina-english-homework.netlify.app/…` links only.
+- Before every production release, reconcile the full list of approved but unpublished materials (including lessons and catalog changes), show it to Irina, and ask which to include in a single release. Approval of a page is not approval to publish; do not silently narrow the package. Keep anything deferred on the list.
+- Send Deploy Preview links to Irina for review; do not assume the links or preview branch are private. Check visibility before staging. Students get verified `https://irina-english-homework.netlify.app/…` links only.
 - Publish only materials Irina approved. Natalia: no personal homework pages (her choice), but Irina sends her the universal reading pages (`homework/reading/…`, from 31.10.2026); her word-practice quiz `/word-quiz/natalia/` was requested by Irina on 29.10.2026. Her lesson pages ARE published (`lessons/natalia/english/<date>-<topic>/`, row in Adults Books → Lesson Materials) — Irina's decision 10.11.2026. Video for Natalia: prefer RUTUBE (no VPN needed), e.g. Empower class videos in the playlist https://rutube.ru/plst/701360/ (Irina 24.11.2026). Do not change teaching content;
   technical fixes are fine but must be named in the report.
 
@@ -37,7 +43,7 @@ button names and what she should see after each step.
 - YouTube links: confirm the title matches the task; students in Russia may need a VPN.
 
 ## Student menus
-Universal pages (`STUDENT: ask`, name typed at the end): `homework/video/…`, `homework/reading/…`, listed on the home page (reading grouped by level A2 / B1 / B2) — add every new article there in its level. Never move published pages (students have the links).
+Universal pages (`STUDENT: ask`, name typed at the end): `homework/video/…`, `homework/reading/…`, video listed on the home page; reading listed in the Reading room (`homework/reading/` → level pages `a2/`, `b1/`, `b2/`, `c1/`, newest first; the home page has one Reading room card) — add every new article to its level page and update the article count on `homework/reading/index.html` and the home card. Never move published pages (students have the links).
 `homework/<student>/…/index.html` lists the homework; add each new page there (newest first, keep old links).
 Folder names are case-sensitive (`homework/Anastasia/…` ≠ `homework/anastasia/…`).
 
