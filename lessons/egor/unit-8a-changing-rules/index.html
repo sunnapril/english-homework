@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egor · Roadmap B1 · Changing rules</title>
+<style>
+:root{--bg:#f6f1ea;--card:#fffdf9;--ink:#2b2420;--muted:#6f6259;--line:#e8ddd1;--accent:#a54427;--teal:#2f6f6a;--green:#e2efed;--violet:#5d4a8a;--lav:#efebf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px}
+.top h1{font:600 21px Georgia,serif;margin:0 0 8px}.top small{color:var(--muted);font:14px system-ui}
+nav,.bank,.tokens{display:flex;gap:7px;flex-wrap:wrap}nav{overflow:auto;flex-wrap:nowrap;padding-bottom:4px}
+button,select,input,textarea{font:inherit}button{cursor:pointer;background:#fff;color:var(--ink);border:1px solid #cbbeb1;border-radius:9px;padding:5px 10px}
+.tab,.chip{border-radius:999px;white-space:nowrap;font-size:14px}.tab[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip[aria-pressed=true]{text-decoration:line-through;background:#eee9e2;color:#65584e}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+main{max-width:920px;margin:22px auto 70px;padding:0 16px}.slide{background:var(--card);padding:28px 32px;border:1px solid var(--line);border-radius:16px}
+h2{font:600 34px/1.15 Georgia,serif;margin:0 0 12px;color:#403129}h3{font:600 23px/1.2 Georgia,serif;margin:24px 0 6px}
+.eyebrow{margin:0 0 6px;color:var(--muted);font-size:13px;font-weight:650}.intro{margin-top:0}.target{color:var(--accent)}
+.rule,.support{border-left:4px solid var(--teal);background:var(--green);padding:12px 16px;margin:16px 0}.support{border-color:var(--violet);background:var(--lav)}
+.rule p,.support p{margin:5px 0}.question{padding:10px 0;border-bottom:1px solid var(--line)}.question label{display:block}
+input,select,textarea{background:#fff;color:var(--ink);border:1px solid #ae9e90;border-radius:7px;padding:4px 7px;max-width:100%}
+input{width:min(14ch,100%)}input.wide{width:min(38ch,100%)}textarea{display:block;width:100%;min-height:44px;margin:4px 0 14px;resize:vertical;overflow:hidden}
+.check{background:var(--teal);color:white;border-color:var(--teal);font-weight:700;margin:14px 0 4px}.hint,.reveal{font-size:13px;margin:5px 0}.reveal{color:var(--accent)}
+.feedback,.key,.helper,.score{font-size:15px}.feedback.good,.key{color:#216151}.feedback.bad{color:#9e3424}.helper{background:#f0ebe4;padding:5px 9px}.ok{background:#e2efed}.no{background:#fae9e4}
+.footnav{display:flex;justify-content:space-between;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}.footnav button:disabled{visibility:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5dcd5;vertical-align:top}th{color:#234e48}
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.glossary details{border-bottom:1px solid var(--line);padding:8px 0}.glossary p{margin:6px 0}summary{cursor:pointer}
+.tokens{min-height:38px;margin:5px 0}.word{font-size:15px}.built{border-bottom:2px solid var(--teal);min-height:38px;padding:4px;margin:4px 0}.built:empty::before{content:'Build your sentence here';color:var(--muted);font-size:14px}
+.rules-board{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}.rules-board h3{margin:0}.table-wrap{overflow:auto}
+[hidden]{display:none!important}@media(max-width:600px){main{padding:0 10px;margin-top:12px}.slide{padding:18px 14px}h2{font-size:28px}.glossary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Changing rules <small>Egor · Roadmap B1</small></h1><nav aria-label="Lesson slides" role="tablist"></nav></header>
+<main>
+<!-- Teacher: core 50–60 min with feedback. Slides 07–09 are further practice. Starter retrieval: 5B first conditional, 7A past ability, 7B past perfect, 7C purpose. -->
+<!-- Roadmap B1 8A SB pp.62–63, TB pp.108–111. Adapted: SB 2a (11 items), 2b (6), 8 (6), 9a (6), and 10–11 speaking. Extra: SB Vocabulary Bank p.143 (1a–b, 8+8), Grammar Bank pp.130–131 (8+4), TB pp.209–211 (9+3, 10, verb guessing adapted for one-to-one). Azar: Fundamentals of English Grammar, §7-10 Ex.26 and Appendix A1-1 for targeted contrasts. WB p.46 and audio are outside this lesson. -->
+<section class="slide" data-title="Rules you know">
+<p class="eyebrow">01 · B1 · 5 minutes</p><h2>Rules you know</h2>
+<p class="intro">Four quick reminders. Then name a rule you actually follow at university, at home or at a sports centre.</p>
+<div id="recall"></div>
+<label for="warm">Which rule matters in your everyday life, and why?</label><textarea id="warm" rows="1"></textarea>
+</section>
+<section class="slide" data-title="Multi-word verbs" hidden>
+<p class="eyebrow">02 · B1 · 10 minutes</p><h2>Where does this rule belong?</h2>
+<p>Sort the notices. Use the clues in each sentence. Then open any verb you want to check.</p>
+<div id="sort"></div>
+<h3>Meaning and use</h3><div class="glossary" id="words"></div>
+</section>
+<section class="slide" data-title="Use the verbs" hidden>
+<p class="eyebrow">03 · B1 · 8 minutes</p><h2>Bring the verb back</h2>
+<p>Complete each sentence. Click a phrase in the bank to cross it out or restore it.</p>
+<div class="bank" id="verb-bank"></div><div id="verbs"></div>
+<div class="rule"><p>With a noun: <b>put the keys away</b> / <b>put away the keys</b>.</p><p>With <b>it</b> or <b>them</b>: <b>put them away</b>. With <b>deal with</b>: <b>deal with it</b>.</p></div>
+<div id="order"></div>
+</section>
+<section class="slide" data-title="What kind of rule?" hidden>
+<p class="eyebrow">04 · A2 to B1 · 8 minutes</p><h2>Required, optional, allowed or banned?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Meaning</th><th>Now</th><th>In the past</th></tr></thead>
+<tbody>
+<tr><th>Required</th><td><b>must / have to / need to</b><br>Players <b>have to</b> sign in.</td><td><b>had to / needed to</b><br>We <b>had to</b> sign in on paper.</td></tr>
+<tr><th>Optional</th><td><b>don't have to / don't need to</b><br>You <b>don't have to</b> buy a club shirt.</td><td><b>didn't have to / didn't need to</b><br>We <b>didn't need to</b> show ID.</td></tr>
+<tr><th>Allowed</th><td><b>can / am, is, are allowed to</b><br>Guests <b>are allowed to</b> watch.</td><td><b>could / was, were allowed to</b><br>Guests <b>could</b> sit beside the court.</td></tr>
+<tr><th>Banned</th><td><b>mustn't / am not, isn't, aren't allowed to</b><br>Players <b>mustn't</b> step onto another court.</td><td><b>wasn't / weren't allowed to</b><br>We <b>weren't allowed to</b> film the match.</td></tr>
+</tbody></table></div>
+<div class="rule"><p><b>Mustn't</b> means stop. <b>Don't have to</b> means you can choose.</p><p><b>Have to</b> often describes an external rule. <b>Must</b> also works in notices and for strong personal reminders. For a past obligation use <b>had to</b>.</p><p><b>Need</b> + noun: <i>I need a locker.</i> <b>Need to</b> + verb: <i>I need to book a locker.</i> Informal present: <i>I've got to go.</i></p></div>
+<div id="grammar"></div>
+</section>
+<section class="slide" data-title="Then and now" hidden>
+<p class="eyebrow">05 · B1 · 9 minutes</p><h2>How did the rules change?</h2>
+<p>A university sports hall changed its policies. Read the old rule and complete the report. The meaning in brackets tells you which phrase to use.</p>
+<div id="past"></div>
+<p class="support"><b>Useful language</b> · We used to have to… · These days we're allowed to… · We don't need to… any more.</p>
+<label for="change">Which two rules would you change at a real gym or sports hall you know? Explain what people should be allowed to do and why.</label><textarea id="change" rows="1"></textarea>
+</section>
+<section class="slide" data-title="Fix the club rules" hidden>
+<p class="eyebrow">06 · B1 / B2 stretch · 10 minutes</p><h2>Keep the courts running</h2>
+<div class="rules-board"><h3>Club notice</h3><p>On Friday evening, newcomers waited 20 minutes because nobody cleared the courts on time. Several people left used shuttlecocks on the floor. The club wants to keep evenings welcoming and start each booking on time.</p></div>
+<p>Agree on three rules with your teacher. Make one action required, one optional and one banned. Use two multi-word verbs from the course.</p>
+<div class="bank" id="speaking-bank"></div>
+<p class="support"><b>Useful language</b> · Players have to… · You don't have to… · You mustn't… · That would work if…</p>
+<label for="proposal">Write your three rules and give a reason for one.</label><textarea id="proposal" rows="1"></textarea>
+<label for="tradeoff">B2 stretch. Which rule might annoy regular players? How would you make it fair without delaying the next booking?</label><textarea id="tradeoff" rows="1"></textarea>
+</section>
+<section class="slide" data-title="Vocabulary Bank" hidden>
+<p class="eyebrow">07 · B1 · Extra practice</p><h2>Eight verbs to practise</h2>
+<p>Choose the meaning, then use the missing particle or particles in a new situation.</p>
+<div id="vb-meaning"></div><h3>Put the pieces together</h3><div id="vb-particles"></div>
+<h3>Verb challenge</h3><p>Pick a verb from the bank and explain it using a real situation. Your partner guesses the verb. Cross it out after a correct guess.</p><div class="bank" id="challenge-bank"></div>
+<label for="challenge">Your situation or notes</label><textarea id="challenge" rows="1"></textarea>
+</section>
+<section class="slide" data-title="Grammar Bank" hidden>
+<p class="eyebrow">08 · B1 · Extra practice</p><h2>Edit the club messages</h2>
+<p>Correct the words in quotes. Keep the rest of the sentence.</p><div id="edit"></div>
+<h3>What follows?</h3><p>Choose the line that makes sense after the first sentence.</p><div id="follow"></div>
+<!-- Compare Azar §7-10 and Murphy, English Grammar in Use (4th ed.), Units 31–32. Original practice sentences. -->
+<h3>Optional or banned?</h3><p>Choose between the two negative forms.</p><div id="negative"></div>
+</section>
+<section class="slide" data-title="Extra rules" hidden>
+<p class="eyebrow">09 · B1 · Extra practice</p><h2>Two rulebooks</h2>
+<h3>A. The sports centre</h3><p>Choose the form that matches each notice.</p><div id="notice"></div>
+<label for="three">Add three rules for the centre. Decide what members have to do, what they mustn't do and what they don't have to do.</label><textarea id="three" rows="1"></textarea>
+<h3>B. The tournament handbook</h3><p>Complete the rules with the phrases in the bank. Use the details to work out each answer.</p><div class="bank" id="handbook-bank"></div><div id="handbook"></div>
+</section>
+<section class="slide" data-title="Reserve questions" hidden>
+<p class="eyebrow">10 · B1 / B2 stretch · 5–10 minutes</p><h2>Which rules actually help?</h2>
+<label for="r1">Think of a rule that changed after you left school. What were you allowed to do then, and what's different now?</label><textarea id="r1" rows="1"></textarea>
+<label for="r2">Two players keep arriving late. What should the booking rule be if it's their first time? What if it happens every week?</label><textarea id="r2" rows="1"></textarea>
+<label for="r3">B2 stretch. At what point does a useful club rule become too strict? Give one example and say who it affects.</label><textarea id="r3" rows="1"></textarea>
+<p class="support"><b>Useful language</b> · We used to have to… · It depends on whether… · The rule would help people who… · I'd make an exception if…</p>
+</section>
+</main>
+<script>
+"use strict";
+const element = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+const byId = id => document.getElementById(id);
+function button(text, className, action) {
+  const node = element("button", text, className);
+  node.type = "button";
+  node.addEventListener("click", action);
+  return node;
+}
+const slides = [...document.querySelectorAll(".slide")];
+const tabs = slides.map((slide, index) => {
+  const tab = button(String(index + 1).padStart(2, "0") + " " + slide.dataset.title, "tab", () => go(index));
+  tab.id = "tab-" + index;
+  slide.id = "slide-" + index;
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", slide.id);
+  slide.setAttribute("role", "tabpanel");
+  slide.setAttribute("aria-labelledby", tab.id);
+  tab.addEventListener("keydown", event => {
+    const offsets = {ArrowLeft:-1, ArrowRight:1};
+    if (!(event.key in offsets)) return;
+    event.preventDefault();
+    const next = (index + offsets[event.key] + slides.length) % slides.length;
+    go(next);
+    tabs[next].focus();
+  });
+  document.querySelector("nav").append(tab);
+  const foot = element("div", "", "footnav");
+  const previous = button("Previous", "", () => go(index - 1));
+  previous.disabled = index === 0;
+  const next = button("Next", "", () => go(index + 1));
+  next.disabled = index === slides.length - 1;
+  foot.append(previous, next);
+  slide.append(foot);
+  return tab;
+});
+function go(index) {
+  tabs.forEach((tab, i) => {
+    slideState(tab, slides[i], i === index);
+  });
+  tabs[index].scrollIntoView({block:"nearest", inline:"nearest"});
+  window.scrollTo(0, 0);
+}
+function slideState(tab, slide, active) {
+  slide.hidden = !active;
+  tab.tabIndex = active ? 0 : -1;
+  tab.setAttribute("aria-selected", String(active));
+}
+go(0);
+
+function chips(id, words) {
+  for (const word of words) {
+    const chip = button(word, "chip", () => chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true")));
+    chip.setAttribute("aria-pressed", "false");
+    byId(id).append(chip);
+  }
+}
+const normalize = value => value.toLowerCase().replace(/[‘’]/g, "'").trim().replace(/[.!?]+$/, "").replace(/\s+/g, " ");
+function exercise(id, rows) {
+  const container = byId(id);
+  const score = element("p", "", "score");
+  score.setAttribute("aria-live", "polite");
+  const checks = rows.map(([prompt, key, options, hint], index) => {
+    const item = element("div", "", "question");
+    const label = element("label", (index + 1) + ". ");
+    const control = element(options ? "select" : "input");
+    control.id = id + "-" + index;
+    label.htmlFor = control.id;
+    if (options) {
+      control.append(new Option("Choose…", ""));
+      for (const option of options) control.append(new Option(option, option));
+    } else {
+      control.type = "text";
+      control.autocomplete = "off";
+      if (key.split("|")[0].length > 17) control.className = "wide";
+    }
+    const [before, after] = prompt.split("___");
+    if (after === undefined) label.append(before + " ", control);
+    else label.append(before, control, after);
+    const feedback = element("span", "", "feedback");
+    const helper = element("div", hint, "helper");
+    helper.hidden = true;
+    const clue = button("Hint", "hint", () => {
+      helper.hidden = !helper.hidden;
+      clue.setAttribute("aria-expanded", String(!helper.hidden));
+    });
+    clue.setAttribute("aria-expanded", "false");
+    const solution = element("div", key.split("|").join(" / "), "key");
+    solution.hidden = true;
+    const reveal = button("Show correct answer", "reveal", () => {
+      solution.hidden = false;
+      reveal.hidden = true;
+    });
+    reveal.hidden = true;
+    const reset = () => {
+      control.classList.remove("ok", "no");
+      feedback.textContent = "";
+      reveal.hidden = true;
+      solution.hidden = true;
+    };
+    control.addEventListener("input", () => {reset(); score.textContent = "";});
+    item.append(label, clue, helper, feedback, reveal, solution);
+    container.append(item);
+    return () => {
+      reset();
+      const value = normalize(control.value);
+      if (!value) {
+        feedback.textContent = "Enter an answer.";
+        feedback.className = "feedback";
+        return false;
+      }
+      const ok = key.split("|").some(answer => normalize(answer) === value);
+      control.classList.add(ok ? "ok" : "no");
+      feedback.className = "feedback " + (ok ? "good" : "bad");
+      feedback.textContent = ok ? "Correct" : "Try again. ";
+      reveal.hidden = ok;
+      return ok;
+    };
+  });
+  container.append(button("Check", "check", () => {
+    score.textContent = checks.map(check => check()).filter(Boolean).length + " / " + rows.length + " correct";
+  }), score);
+}
+function orderExercise() {
+  const container = byId("order");
+  container.append(element("h3", "Where does it go?"), element("p", "Click the words in order. Click a word in your sentence to return it to the bank."));
+  const rows = [
+    ["The key goes in the drawer.", ["away", "Put", "it"], "Put it away", "It comes between put and away."],
+    ["The issue needs attention.", ["it", "with", "Deal"], "Deal with it", "Keep deal with together."],
+    ["This form goes to the organiser.", ["it", "in", "Hand"], "Hand it in", "It comes between hand and in."]
+  ];
+  const checks = rows.map(([context, tokens, key, hint]) => {
+    const item = element("div", "", "question");
+    const bank = element("div", "", "tokens");
+    const built = element("div", "", "built");
+    const feedback = element("span", "", "feedback");
+    const helper = element("p", hint, "helper");
+    const solution = element("p", key, "key");
+    helper.hidden = solution.hidden = true;
+    const reveal = button("Show correct answer", "reveal", () => {solution.hidden = false; reveal.hidden = true;});
+    reveal.hidden = true;
+    for (const token of tokens) {
+      const word = button(token, "word", () => {
+        (word.parentElement === bank ? built : bank).append(word);
+        feedback.textContent = "";
+        reveal.hidden = solution.hidden = true;
+        score.textContent = "";
+        word.focus();
+      });
+      bank.append(word);
+    }
+    const clue = button("Hint", "hint", () => {helper.hidden = !helper.hidden;});
+    item.append(element("p", context), bank, built, clue, helper, feedback, reveal, solution);
+    container.append(item);
+    return () => {
+      const value = [...built.children].map(node => node.textContent).join(" ");
+      const ok = value === key;
+      feedback.textContent = ok ? "Correct" : value ? "Try again. " : "Build your sentence.";
+      feedback.className = "feedback " + (ok ? "good" : "bad");
+      reveal.hidden = ok || !value;
+      solution.hidden = true;
+      return ok;
+    };
+  });
+  const score = element("p", "", "score");
+  score.setAttribute("aria-live", "polite");
+  container.append(button("Check", "check", () => {
+    score.textContent = checks.map(check => check()).filter(Boolean).length + " / " + rows.length + " correct";
+  }), score);
+}
+exercise("recall", [
+  ["I'll leave as soon as the coach ___.", "arrives", ["will arrive","arrives"], "Use a present form in the time clause."],
+  ["After three tries, I ___ fix the jammed locker.", "was able to", ["was able to","can"], "One successful action in the past."],
+  ["When we reached the court, the previous group ___ already.", "had left", ["has left","had left"], "They left before we arrived."],
+  ["I saved the booking number ___ I could find it offline.", "so that", ["for","so that"], "A subject and a verb follow the gap."]
+]);
+
+const places = ["Classroom", "Home", "Office"];
+const sorting = [
+  ["After cooking in our kitchen, clear up anything you spilled.", "Home"],
+  ["Take out the household rubbish before the dustbin is full.", "Home"],
+  ["If a client leaves a voicemail, call them back before the end of your shift.", "Office"],
+  ["Shut down your workstation before you leave the office.", "Office"],
+  ["Join in the group task when your teacher puts you in pairs.", "Classroom"],
+  ["Put personal bags away before the first visitor arrives at reception.", "Office"],
+  ["Don't throw away the glass jars from our kitchen. We'll use them again at home.", "Home"],
+  ["Put the contracts back in the correct client folder after the meeting.", "Office"],
+  ["Give out one worksheet to each student in your row.", "Classroom"],
+  ["Ask your manager how to deal with a complaint from a customer.", "Office"],
+  ["Hand in your assignment before the last class of the term.", "Classroom"]
+];
+exercise("sort", sorting.map(([prompt, key]) => [prompt, key, places, "Identify who is speaking and where they are."]));
+
+const glossary = [
+  ["clear up","make a place clean and tidy after using it","Please clear up the mess near the sink.","убрать, привести в порядок"],
+  ["take out","remove something from inside and carry it outside","I'll take the recycling out after dinner.","вынести"],
+  ["call back","phone someone again or return a call","I'll call you back after training.","перезвонить"],
+  ["shut down","turn off a computer or stop a system completely","Shut the laptop down before you pack it.","выключить, завершить работу"],
+  ["join in","take part in an activity with other people","We need one more person. Do you want to join in?","присоединиться, принять участие"],
+  ["put away","put something where it is normally kept","Put the rackets away in the equipment cupboard.","убрать на место"],
+  ["throw away","get rid of something by putting it in the rubbish","Don't throw away the receipt yet.","выбросить"],
+  ["put back","return something to the place it came from","Put the chair back where you found it.","поставить обратно"],
+  ["give out","give a copy or item to each person","The stewards gave out maps at the entrance.","раздать"],
+  ["deal with","take action to handle a problem or situation","The organiser will deal with the booking mix-up.","разобраться с, уладить"],
+  ["hand in","give work or a document to the person collecting it","I handed in my project a day early.","сдать, передать"]
+];
+for (const [word, meaning, example, translation] of glossary) {
+  const entry = element("details");
+  const ru = element("details");
+  ru.append(element("summary", "Russian"), element("p", translation));
+  const sample = element("p");
+  const forms = {
+    "take out": ["take", "out"], "call back": ["call", "back"],
+    "shut down": ["Shut", "down"], "put away": ["Put", "away"],
+    "put back": ["Put", "back"], "give out": ["gave out"], "hand in": ["handed in"]
+  };
+  let rest = example;
+  for (const form of forms[word] || [word]) {
+    const index = rest.toLowerCase().indexOf(form.toLowerCase());
+    if (index < 0) continue;
+    sample.append(rest.slice(0, index), element("b", rest.slice(index, index + form.length), "target"));
+    rest = rest.slice(index + form.length);
+  }
+  sample.append(rest);
+  entry.append(element("summary", word, "target"), element("p", meaning), sample, ru);
+  byId("words").append(entry);
+}
+chips("verb-bank", ["call back","give out","hand in","put away","shut down","throw away"]);
+exercise("verbs", [
+  ["These used shuttlecocks can't be recycled. Please ___ in the rubbish bin. (Use them.)", "throw them away", null, "Put the pronoun between the two parts."],
+  ["The game is over. Please ___ the spare rackets in the equipment cupboard.", "put away", null, "Return them to their usual storage place."],
+  ["At yesterday's check-in the volunteers ___ a badge to every player.", "gave out", null, "Think of the past form of give."],
+  ["Before you unplug the laptop, please ___ the system completely.", "shut down", null, "Turn the whole system off."],
+  ["I missed your call. I'll ___ after the match. (Use you.)", "call you back|ring you back", null, "Put you between the two parts."],
+  ["At the end of each session, Max ___ his signed timesheet to the course coordinator.", "hands in", null, "Use the he/she form of the verb meaning submit."]
+]);
+orderExercise();
+
+exercise("grammar", [
+  ["The desk closed at six yesterday, so I ___ collect my pass before then.", "had to", ["have to","had to"], "The obligation was in the past."],
+  ["The notice says no filming. Spectators ___ film the final.", "aren't allowed to", ["don't have to","aren't allowed to"], "Filming is banned."],
+  ["The organisers paid for everyone yesterday. We ___ buy tickets.", "didn't have to", ["didn't have to","mustn't"], "Buying tickets wasn't necessary."],
+  ["My keys are still on the windowsill. I ___ remember to take them!", "must", ["must","could"], "A strong reminder to yourself."],
+  ["Back then, visitors ___ show a paper pass at the door.", "needed to", ["needed to","must"], "Use a past form for the old requirement."],
+  ["We'll provide water at the finish. You ___ bring a bottle if you'd rather not.", "don't need to", ["mustn't","don't need to"], "You can choose."]
+]);
+exercise("past", [
+  ["No outdoor shoes. We ___ wear outdoor shoes in the hall. (Past prohibition, use allowed.)", "weren't allowed to|were not allowed to", null, "Were + not + allowed + to."],
+  ["Collect a key from reception. We ___ collect a key. (Past obligation, use have.)", "had to", null, "Past of have to."],
+  ["Wipe down the benches. We ___ wipe down the benches. (Past obligation, use need.)", "needed to", null, "Past of need to."],
+  ["A membership card was optional. We ___ carry one. (No past obligation, use have.)", "didn't have to|did not have to", null, "Use didn't before have to."],
+  ["The front desk supplied towels. We ___ bring our own. (No past necessity, use need.)", "didn't need to|did not need to", null, "Use didn't before need to."],
+  ["Evening access was permitted. We ___ practise after 7 p.m. (Past permission, use can.)", "could", null, "Past permission with can."]
+]);
+chips("speaking-bank", ["clear up","put back","throw away","deal with","give out","join in"]);
+
+exercise("vb-meaning", [
+  ["If you look after a neighbour's pet, you ___.", "take care of it", ["take care of it","look for it"]],
+  ["If you look forward to a trip, you ___.", "feel excited about it", ["worry about it","feel excited about it"]],
+  ["If you take after your dad, you ___.", "are similar to him", ["are similar to him","take care of him"]],
+  ["If you take up climbing, you ___.", "start doing it", ["give it up","start doing it"]],
+  ["If you get over an illness, you ___.", "recover", ["recover","get worse"]],
+  ["If you get in a taxi, you ___.", "enter it", ["get out of it","enter it"]],
+  ["If you put a tool back, you ___.", "return it to its original place", ["return it to its original place","take it with you"]],
+  ["If you put off making a decision, you ___.", "decide to do it later", ["do it sooner","decide to do it later"]]
+].map(row => [...row, "Think of what happens after the action."]));
+exercise("vb-particles", [
+  ["My brother takes ___ Mum. They have the same sense of humour.", "after", null, "Resemble someone."],
+  ["Please put the ladder ___ where you found it.", "back", null, "Return it."],
+  ["I'm looking ___ to seeing the new arena.", "forward", null, "Feel excited about a future event."],
+  ["Get ___ the cab. The driver is waiting for us.", "in", null, "Enter the vehicle."],
+  ["Could you look ___ my plants for a week?", "after", null, "Take care of them."],
+  ["They put ___ repainting the hall until the season ended.", "off", null, "Postpone it."],
+  ["I'd like to take ___ pottery this winter.", "up", null, "Start a new activity."],
+  ["It took her a week to get ___ the flu.", "over", null, "Recover."]
+]);
+chips("challenge-bank", ["get over","clear up","call back","look after","put off","shut down","take up","hand in","put back","look forward to"]);
+
+exercise("edit", [
+  ["Replace 'need label': I ___ these boxes before I move.", "need to label", null, "Need + to + verb."],
+  ["Replace 'must stay' using have to: Last Friday I ___ until closing time.", "had to stay", null, "Use had to for past obligation."],
+  ["Replace 'must to show': You ___ your membership card at the entrance.", "must show", null, "Must + base verb."],
+  ["Replace 'don't must enter': The staff room is private. You ___ it.", "mustn't enter|must not enter", null, "This is a ban. Use must."],
+  ["Replace 'need to a pen': I ___ to sign this form.", "need a pen", null, "A pen is a noun phrase."],
+  ["Replace 'haven't to book': The practice court is free. We ___ it in advance.", "don't have to book|do not have to book", null, "Use do not + have to."],
+  ["Replace 'Do you must': ___ carry ID today?", "Do you have to", null, "Use do in a have to question."],
+  ["Replace 'I haven't to wear': ___ a club badge, but I like wearing mine.", "I don't have to wear|I do not have to wear", null, "Wearing it is optional."]
+]);
+exercise("follow", [
+  ["You don't have to stay for the awards. ___", "You can leave after your match.", ["You can leave after your match.","Everyone has to stay until the end."], "No obligation."],
+  ["I mustn't forget the gate code. ___", "I'll save it before I leave.", ["I'll delete it right now.","I'll save it before I leave."], "It's a reminder."],
+  ["You're allowed to bring a guest. ___", "Your sister can come with you.", ["Only players can enter.","Your sister can come with you."], "Think about permission."],
+  ["Have you got to leave now? ___", "Yes, I have to catch the last train.", ["Yes, I have to catch the last train.","Yes, I left an hour ago."], "The question asks about a present obligation."]
+]);
+exercise("negative", [
+  ["The library offers a digital copy. You ___ buy the printed edition unless you want one.", "don't have to"],
+  ["A red light means recording is in progress. You ___ open the studio door while it's on.", "mustn't"],
+  ["I have a spare bike helmet you can borrow. You ___ bring your own.", "don't have to"],
+  ["The club explicitly bans glass bottles. Members ___ bring them into the hall.", "mustn't"]
+].map(([prompt, key]) => [prompt, key, ["mustn't", "don't have to"], "Ask whether the action is forbidden or optional."]));
+exercise("notice", [
+  ["CHECK-IN REQUIRED. Members ___ sign in at the front desk.", "must", ["mustn't","must"]],
+  ["SPORTS SHOES ONLY. Everyone ___ wear clean indoor shoes.", "needs to", ["needs to","doesn't need to"]],
+  ["TOWELS PROVIDED. You ___ bring a towel.", "don't need to", ["mustn't","don't need to"]],
+  ["GUEST ACCESS 6–9 P.M. Guests ___ use the pool during these hours.", "are allowed to", ["are allowed to","aren't allowed to"]],
+  ["SHOWER FIRST. Swimmers ___ shower before entering the pool.", "have to", ["have to","don't have to"]],
+  ["WALK-INS WELCOME. You ___ book a slot if there's space.", "don't have to", ["must","don't have to"]],
+  ["NO FOOD. You ___ eat on the courts.", "mustn't", ["mustn't","don't have to"]],
+  ["STAFF ONLY. Members ___ go behind the reception desk.", "aren't allowed to", ["need to","aren't allowed to"]],
+  ["PHOTOS PERMITTED IN THE LOBBY. You ___ take team photos there.", "are allowed to", ["mustn't","are allowed to"]]
+].map(row => [...row, "Read the notice in capitals."]));
+
+const handbook = [
+  ["Last year, paper only: players had to ___ on a printed sign-up sheet.", "sign their names"],
+  ["This year, digital passes work: players don't need to ___ for entry.", "print a ticket"],
+  ["The paint is wet. Visitors mustn't ___ with their hands.", "touch the painted wall"],
+  ["All matches start with the correct equipment. Players have to ___ using the labelled boxes.", "check the shuttle speed"],
+  ["This camera-free event had a strict policy: we weren't allowed to ___ of any match.", "record video"],
+  ["If you're injured, you must ___ before you start another game.", "tell the referee"],
+  ["The hall's café is open. Visitors are allowed to ___ there between matches.", "buy a snack"],
+  ["The organiser gave us water. We didn't have to ___ to stay hydrated.", "bring a bottle"],
+  ["At the old venue, we had to ___ at reception before they gave us a locker key.", "leave a deposit"],
+  ["For the relay game, players aren't allowed to ___ until their partner crosses the line.", "start running"]
+];
+chips("handbook-bank", [6, 3, 8, 2, 0, 5, 9, 1, 7, 4].map(index => handbook[index][1]));
+exercise("handbook", handbook.map(([prompt,key]) => [prompt,key,null,"Use the concrete details to identify the action."]));
+document.querySelectorAll("textarea").forEach(field => field.addEventListener("input", () => {
+  field.style.height = "auto";
+  field.style.height = Math.max(44, field.scrollHeight + 2) + "px";
+}));
+</script>
+</body>
+</html>
