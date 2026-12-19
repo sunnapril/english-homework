@@ -73,10 +73,24 @@ details>summary{padding:11px 2px}
 @media(max-width:350px){.wrap{width:calc(100% - 24px)}.game{padding:12px 10px 15px}.station-hero{grid-template-columns:1fr}.station-top .caps{font-size:.59rem}.board-tools .btn{padding:4px 7px}}
 
 .ticket .choice-photo{aspect-ratio:20 / 11}
+/* Illustrated rounds */
+.game .round-art{display:block;width:min(100%,520px);aspect-ratio:2.22;object-fit:cover;border-radius:9px;margin:12px auto 16px}
+.game .letter{display:grid;grid-template-columns:1fr auto;align-content:start;gap:4px;padding:7px;min-width:0;text-align:left}
+.letter .letter-art{grid-column:1/-1;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:5px}
+.letter .letter-title{grid-column:1/-1;font-weight:650;font-size:.81rem;line-height:1.15;overflow-wrap:anywhere}
+.game .bingo .square{align-content:start;gap:5px;min-width:0}
+.square .square-art{display:block;width:100%;height:clamp(34px,6.8vw,83px);object-fit:cover;border-radius:4px}
+.game .sentence{margin:12px 0 8px;line-height:1.4}
+@media(max-width:620px){
+ .game .letter-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .game .letter{padding:5px;font-size:.7rem}.letter .letter-title{font-size:.72rem}
+ .game .bingo .square{padding:7px 5px}
+ .game .bingo .square span{overflow-wrap:anywhere}
+}
 </style></head>
 <body>
 <header class="wrap mast"><span class="caps brand">The winter edition</span><span class="quiet">An English speaking game</span></header>
-<main class="wrap" data-design="gouache-choices">
+<main class="wrap" data-design="all-illustrated">
 <section id="town">
  <div class="hero"><div><p class="caps brand">One map · Eight mini-games</p><h1 tabindex="-1">Between the Holidays</h1></div><p class="intro">Pick a level and play any stop. Change levels whenever you like. Guess, solve, sort or speak. No need to go in order.</p></div>
  <fieldset class="levels"><legend class="caps">1 · Choose your level</legend><div id="levels"></div><p class="levelnote" id="levelnote" aria-live="polite"></p></fieldset>
@@ -87,6 +101,7 @@ details>summary{padding:11px 2px}
 <section class="station" id="station" hidden></section>
 <noscript><p>This game needs JavaScript to play.</p></noscript>
 </main>
+<script src="./round-art.js"></script>
 <script>
 const decks={
 A2:{
@@ -96,12 +111,7 @@ choices:[
 ['A snowy morning','Go ice skating','Go for a walk in the snow','Pick one. Say where you’d go and who you’d invite.','I’d go to … / I’d invite …'],
 ['New Year’s Day','Meet a friend for breakfast','Stay in bed until noon','Pick one. What would you do afterwards?','First I’d … / After that, I’d …'],
 ['At the café','Order hot chocolate','Order tea and a slice of cake','Pick one. Now order it in one sentence.','Could I have …, please?']],
-letters:[
-['A note on the door','A café is opening an hour late. Finish its note.','Sorry, we’re closed until …','Add one thing customers can do while they wait.','Come back at … / There’s another café near …'],
-['A message after dinner','Someone invited you round for dinner. Finish your message.','Thanks for …','Mention one thing you liked.','Thanks for inviting me. / I really liked …'],
-['The wrong bag','You picked up someone else’s shopping bag. Finish your message.','I think I’ve got your …','Say where you can meet to swap bags.','Can we meet outside …?'],
-['A postcard','A friend has never seen your town in winter. Finish the postcard.','In winter, you can …','Add a simple tip for a visitor.','Bring … / Don’t forget …'],
-['A change of time','Your friend is meeting you at six, but you’ll be late. Finish your text.','Can we meet at … instead?','Add a reason.','My bus is late. / I’m still at work.']],
+letters:[["A winter treat","At the winter market, I’d like to try …","What would you have with it?","I’d have it with …"],["A holiday playlist","The first song I’d play at a party is …","What makes it a good first song?","It’s … / I like it because …"],["A free afternoon","On a sunny winter afternoon, I’d go …","What would you take with you?","I’d take …"],["A small gift","A nice little gift for a friend is …","Who would like it?","It’s a good gift for someone who likes …"],["Friends are coming over","When friends come over, I like to put out …","Name two things they could share.","I’d put out … and …"]],
 bingo:[
 ['Name three things to wear in the snow.','a warm coat · gloves · boots'],
 ['Order a hot drink politely.','Could I have …, please?'],
@@ -119,12 +129,7 @@ choices:[
 ['A last-minute invitation','Accept, but leave early','Say no and suggest another day','Choose one, then say exactly what you’d text.','I’d love to, but … / How about …?'],
 ['Weather warning','Move the party indoors','Put it off until tomorrow','Your friends are already on their way. Pick the better option and let them know what’s changed.','We’re going to … instead. / You can still …'],
 ['A gift for someone you barely know','Tickets to a local exhibition','Something edible from a market','Choose one. What could go wrong with each option?','The good thing about … is … / The only problem is …']],
-letters:[
-['The venue has changed','Some guests will go straight from work and may not see the group chat.','Just a heads-up: we’re meeting at …','Give one landmark and say when to arrive.','It’s just across from … / Try to get there by …'],
-['The missing gloves','A café has found your gloves, but you can’t get back there until Friday.','Would you mind …?','Add a detail that helps staff identify the right pair.','holding on to them until Friday / They’re the ones with …'],
-['A review with a catch','The winter market was lovely but the queue for food was 45 minutes long.','It’s worth going, as long as …','Finish the review with one practical tip.','as long as you’ve already eaten / I’d recommend …'],
-['A ticket you can’t use','You have an extra ticket, and a friend might be interested.','I was wondering if you’d like …','Say what the event is and give them a time to reply by.','Could you let me know by …?'],
-['A polite no','You’re invited to a big party and would rather catch up one-to-one.','Thanks for thinking of me. I’m going to …','Turn down the invitation without putting down the party. Offer an alternative.','I’ll give it a miss this time. / Would you be up for …?']],
+letters:[["A winter treat","A food I’d happily queue for at a winter market is …","What makes it worth the wait?","It’s worth the wait because …"],["A holiday playlist","A song that always puts me in a good mood is …","When would you play it: at the start of the evening or later?","It puts me in a good mood because …"],["A free afternoon","If a friend had just one free winter afternoon in my town, I’d take them …","What would you do while you were there?","I’d take them to … so we could …"],["A small gift","A small present that feels more personal than it costs is …","What makes it feel like you’ve thought about the person?","It feels personal if you …"],["Friends are coming over","The snack I’d bring to a film night with friends is …","What would you bring for someone who doesn’t like sweet snacks?","For anyone who doesn’t have a sweet tooth, I’d bring …"]],
 bingo:[
 ['Warn a friend they need to book in advance.','It gets busy, so I’d …'],
 ['Explain why one plan fell through.','We were going to …, but …'],
@@ -138,16 +143,11 @@ bingo:[
 B2:{
 choices:[
 ['The only free screen','Screen an old favourite and guarantee a full house','Give the slot to an independent film few people know','You’re choosing for a local cinema with one slot left. Make the case for one option, then make the strongest case against yourself.','The strongest argument for … / What gives me pause is …'],
-['The sold-out event','Sell any spare tickets on the door','Set up a waiting list','Demand is high and some bookings will go unused. Which is fairer? Say who might still lose out and suggest a safeguard.','It would favour people who … / One way round that would be …'],
+['The sold-out screening','Ask the box office about returned tickets','Book seats for the next screening','You and a friend want to see a film tonight, but it’s sold out. Which option would you go for? What would change your mind?','I’d be inclined to … / I’d only risk it if …'],
 ['After the last train','End the event early for everyone','Keep the later finish and arrange a single shared ride','Choose a plan that balances access and atmosphere. What information would change your mind?','I’d lean towards …, provided that … / What would sway me is …'],
-['A non-refundable booking','Keep a costly booking despite a poor forecast','Cancel and lose the deposit','Make the decision without assuming that sunk costs settle it. What is the strongest objection to your plan?','The deposit is gone either way if … / Admittedly …, but …'],
+['A rainy Sunday','Keep your prepaid brunch booking','Stay in and make brunch at home','You’ve paid a small deposit for brunch. It’s pouring, but the café is open. What matters more: the plan you made or how you’d rather spend the morning?','The deposit would go to waste, but … / It’d still be worth going if …'],
 ['One rule for the evening','No phones during the whole party','A short window for photos','A host wants people to talk, but guests want photos. Defend a workable rule and explain how you’d present it without sounding bossy.','The point isn’t to ban …; it’s to … / We’d appreciate it if …']],
-letters:[
-['The disputed refund','An outdoor event was cancelled at short notice. The organiser offers credit, not a refund. Finish the reply without claiming a legal right.','I appreciate the offer of credit, but …','State what you’re asking for and why credit isn’t useful to you.','That doesn’t quite address … / Would you be willing to …?'],
-['A review with a caveat','An intimate winter concert was excellent, but some seats faced a pillar.','I’d happily go again, provided that …','Add a practical recommendation without making the whole review negative.','By no means a deal-breaker, but … / It’s worth checking …'],
-['Group chat diplomacy','A friend suggests a pricey venue. Several people haven’t replied.','Before we get carried away with the venue, …','Raise the budget without claiming to speak for everyone. Offer a specific next step.','It might be worth checking … / Could we agree on a rough budget first?'],
-['A boundary without blame','A guest proposes inviting more people to a dinner that’s already at capacity.','I can see why you’d want to include them. The catch is …','Keep the boundary clear and suggest an alternative that doesn’t create more work for the host.','We’re already at capacity. / Rather than squeezing everyone in …'],
-['A note from the organiser','A winter event can go ahead despite five volunteers dropping out, but one part has to change.','We’re still going ahead, although …','Explain one change and pre-empt the most likely objection.','To avoid …, we’ve decided to … / We realise this may …']],
+letters:[["A winter treat","A festive food I’d introduce to someone who’s never tried it is …","Describe it without comparing it to another food from your country.","What makes it distinctive is …"],["A holiday playlist","The one song that could get people of different ages onto the dance floor is …","Would it work anywhere, or only with the right crowd?","It would work best with … / It has the kind of chorus that …"],["A free afternoon","An underrated way to spend a winter afternoon in a city is …","What makes it better than the obvious tourist option?","What tends to get overlooked is …"],["A small gift","A thoughtful present for someone who insists they don’t need anything is …","What would make it feel thoughtful rather than obligatory?","I’d go for something that … rather than …"],["Friends are coming over","The easiest way to make a last-minute get-together feel special is …","Spend as little as possible. What would actually make a difference?","It doesn’t have to be elaborate; even … would …"]],
 bingo:[
 ['Rephrase “That’s a terrible idea” as a tactful objection.','I’m not convinced that … / My concern is that …'],
 ['Explain why “You can come, if you want” might sound unwelcoming. Make it warmer.','It can sound as if … / We’d love you to come.'],
@@ -164,7 +164,7 @@ const art={"cafe": "data:image/webp;base64,UklGRjKuAQBXRUJQVlA4ICauAQDQywSdASr0A
 const by=id=>document.getElementById(id);
 const stops={
 cafe:['01','The Café','Would You Rather?','Pick a side and make a case.','#743342'],
-books:['02','The Bookshop','Finish the Sentence','Open an envelope and finish the message.','#354d3d'],
+books:['02','The Bookshop','Finish the Sentence','Finish an illustrated prompt in your own words.','#354d3d'],
 rest:['03','The Winter Lounge','Winter Bingo','Do three speaking challenges in a line.','#65445d']
 };
 
@@ -178,13 +178,13 @@ const extra={
  clue:[
  ['Whose gloves?',['The lost gloves are blue.','Sam’s gloves are black and Lee’s are red.','Jo’s gloves are blue.'],['Sam','Jo','Lee'],'Jo','Jo is the only person with blue gloves.','A pair of gloves was left at the café. Who owns it?'],
  ['Which door?',['The café is between the bookshop and the post office.','The bookshop is at No. 8.','The post office is at No. 12.'],['No. 8','No. 10','No. 12'],'No. 10','No. 10 is the only option between the bookshop and the post office.','All three doors are on the same side of one street.'],
- ['The missing present',['The gifts were left on three different chairs.','The red chair is empty.','There’s still a gift on the green chair and on the blue chair.'],['red chair','blue chair','green chair'],'red chair','Only the red chair is empty.','One of three gifts has been taken.']],
+ ['The missing present',['The gifts were left on three different chairs.','The middle chair is empty.','There’s still a gift on the chair to its left and on the chair to its right.'],['left chair','right chair','middle chair'],'middle chair','Only the middle chair is empty.','The picture shows the chairs before someone picked up a present. Which chair is empty now?']],
  order:[
  ['Invite a friend and agree on a place.',['Do you want to go skating?','Yes, where shall we meet?','Outside the station at six?','Great. See you there!']],
  ['Get a drink at the winter market.',['Could I have a hot chocolate, please?','Of course. Small or large?','Small, please. How much is it?','Three pounds.']],
  ['Make a new plan when the café is closed.',['Oh, the café is closed.','Shall we try the one by the park?','Good idea. Is it far?','No, it’s just around the corner.']]],
  pack:[
- ['A walk after dark','It’s icy and cold. Your phone has 3% left, and you’ll need its map.',[['Boots with good grip',3],['A warm hat',1],['A fully charged power bank',2],['A magazine',1],['Trainers with smooth soles',2],['A photo frame',1]],6,[0,1,2],'Grip, warmth and a charged phone cover the three risks.'],
+ ['A starlit winter walk','You’re meeting friends to see the lights. It’s cold and snowy, and you want to use your phone for directions and photos.',[['Boots with good grip',3],['A warm hat',1],['A fully charged power bank',2],['A magazine',1],['Trainers with smooth soles',2],['A photo frame',1]],6,[0,1,2],'Good boots, a warm hat and a charged phone are useful on a snowy walk.'],
  ['An afternoon at the rink','The rink requires gloves. Your boots need thick socks, and you’ve left your ticket at home.',[['Gloves',1],['Thick socks',1],['A printed ticket',1],['A book',2],['A plate',2],['A tablecloth',2]],3,[0,1,2],'Bring the required gloves, socks and proof of entry.']]},
  B1:{
  taboo:[
@@ -195,7 +195,7 @@ const extra={
  clue:[
  ['Which train works?',['Mia can leave at 18:20 at the earliest.','The cinema won’t let people in after 19:00.','Include the ten-minute walk from the station.'],['18:15 → 18:35','18:25 → 18:48','18:35 → 18:55'],'18:25 → 18:48','The 18:15 is too early and the 18:35 gets her to the cinema at 19:05.','Pick the only train Mia can both catch and take to the cinema on time.'],
  ['Which meeting point?',['The café shuts at 18:00.','The main entrance has steps but no ramp.','The west entrance is open and has a ramp.'],['Café','Main entrance','West entrance'],'West entrance','The café is shut and the main entrance has steps. The west entrance meets both constraints.','It’s 18:15. One guest uses a wheelchair.'],
- ['The right reservation',['The correct booking is for a table outdoors.','Table 4 is inside. Tables 7 and 9 are outside.','Table 9 is for four people. Table 7 is for six.'],['Table 4','Table 7','Table 9'],'Table 7','Table 7 is the only outdoor table for six.','Find the reservation for a party of six.']],
+ ['The right reservation',['The booking is on the heated terrace.','Table 4 is inside. Tables 7 and 9 are outside.','Table 9 is for four people. Table 7 is for six.'],['Table 4','Table 7','Table 9'],'Table 7','Table 7 is the only outdoor table for six.','Find the reservation for a party of six.']],
  order:[
  ['Reschedule a booking without starting over.',['Hi, I’m calling about our table for Friday.','Of course. What would you like to change?','Could we move it to Saturday at the same time?','I can do Saturday at seven, yes.']],
  ['Handle an invitation that arrived too late.',['Are you free for the screening tonight?','I would be, but I’ve already made plans.','No worries. There’s another showing on Sunday.','Sunday works. Shall I book the tickets?']],
@@ -218,7 +218,7 @@ const extra={
  ['Separate what you know from what you’re assuming.',['The organiser says there may be a delay.','Has anyone confirmed the new start time?','No. I was going off a comment in the group chat.','Then let’s check with the venue before telling everyone.']],
  ['Make a partial refund request calmly.',['We booked three skating sessions, but the final one was cancelled.','We’re offering everyone credit towards a future booking.','I appreciate that, but we’re leaving tomorrow. Would a partial refund be an option?','Let me check what we can do for visitors.']]],
  pack:[
- ['Save the winter fundraiser','You have £100. Pick exactly three things: provide shelter, offer a step-free entrance and tell guests if plans change. Defend your choice.',[['Covered marquee',50],['Temporary access ramp',35],['Text alerts',15],['Printed signs at the old site',10],['Open-sided frame with no cover',30],['Decorative lights',25]],100,[0,1,2],'The marquee, ramp and text alerts cover shelter, step-free access and reaching guests even if they haven’t arrived.'],
+ ['Get a winter fundraiser ready','You have £100. Pick exactly three things: provide shelter, offer a step-free entrance and tell guests if plans change. Defend your choice.',[['Covered marquee',50],['Temporary access ramp',35],['Text alerts',15],['Printed signs at the old site',10],['Open-sided frame with no cover',30],['Decorative lights',25]],100,[0,1,2],'The marquee, ramp and text alerts cover shelter, step-free access and reaching guests even if they haven’t arrived.'],
  ['Keep a late screening accessible','You have £85. Pick three: enable live captions, keep a way home for guests who miss the last bus, and cover a technical failure.',[['Caption licence',25],['Shared ride voucher',40],['Reserve projector',20],['Printed film programme',15],['Free snacks',10],['Bus passes for the last bus',35]],85,[0,1,2],'The three essentials use exactly £85. Bus passes don’t help after the last bus has left.']]}
 };
 
@@ -249,16 +249,16 @@ function taboo(g){
  const [x,[answer,forbidden,sample]]=round(g,'taboo');
  g.append(el('p','Take turns as the clue-giver. Hide the card from the person guessing. On your own, explain the word aloud.', 'game-intro'));
  if(!x.shown){
-  g.append(doneButton('Reveal the card','secret',()=>{x.shown=true;redraw('#secret-ready');}));return;
+  g.append(illustration('scene-14'),doneButton('Reveal the card','secret',()=>{x.shown=true;redraw('#secret-ready');}));return;
  }
  const pane=el('div','','well');
- if(x.i===0&&level==='A2')pane.append(photo('scarf','inside-photo'));
+ pane.append(illustration(addresses[level].taboo[x.i]));
  pane.append(el('p','Your word','caps quiet'),el('h3',answer),el('p','Don’t say: '+forbidden),help('Example clue: '+sample));
  const b=doneButton(x.checked?'Played ✓':'We got it / I explained it','secret-ready',()=>{x.checked=true;played('taboo');redraw('#round-Next');});b.disabled=x.checked;pane.append(el('div','','actions'));pane.lastChild.append(b);g.append(pane);
 }
 function mystery(g){
  const [x,[heading,clues,choices,answer,why,setup]]=round(g,'clue');
- g.append(el('h3',heading),el('p',setup,'game-intro'));
+ g.append(el('h3',heading),illustration(addresses[level].clue[x.i]),el('p',setup,'game-intro'));
  if(x.i===0&&level==='A2'){
   const swatches=el('div','','swatches');
   for(const [name,col] of [['Blue','#46617c'],['Black','#2e2c32'],['Red','#984957']]){
@@ -278,7 +278,7 @@ function mystery(g){
 }
 function lineOrder(g){
  const [x,[heading,lines]]=round(g,'order');
- g.append(el('h3',heading),el('p','Tap the lines in order. Tap a line in your sequence to put it back. Then read the conversation aloud.','game-intro'));
+ g.append(el('h3',heading),illustration(addresses[level].order[x.i]),el('p','Tap the lines in order. Tap a line in your sequence to put it back. Then read the conversation aloud.','game-intro'));
  const bank=el('div','','line-bank'),pick=el('ol','','arranged');
  const orders=[[2,0,3,1],[1,3,2,0],[3,1,0,2]];
  for(const idx of orders[x.i]){
@@ -297,7 +297,7 @@ function lineOrder(g){
 }
 function packBag(g){
  const [x,[heading,setup,items,budget,solution,why]]=round(g,'pack');
- g.append(el('h3',heading),el('p',setup,'game-intro'));
+ g.append(el('h3',heading),illustration(addresses[level].pack[x.i]),el('p',setup,'game-intro'));
  const money=level==='B2'||(level==='B1'&&x.i===0);
  const total=x.picks.reduce((n,i)=>n+items[i][1],0);
  const cap=money?'£'+budget:budget+(level==='A2'?' slots':' kg'),units=n=>money?'£'+n:n+(level==='A2'?(n===1?' slot':' slots'):' kg');
@@ -325,7 +325,7 @@ const oddSets={
  ['Places you can talk',[['Cinema','indoor'],['Platform','train'],['Café','table']],'At the cinema, conversation can disturb the audience. The platform is different too: it’s a place you’re passing through.']],
  B2:[
  ['What are you really paying for?',[['Cinema seat','indoor'],['A box of truffles','chocs'],['A pair of wool socks','socks']],'The cinema seat buys an experience rather than an object. Alternatively, the socks are the only option whose main value can outlast the occasion and become part of a routine.'],
- ['Where could a group event go wrong?',[['Outdoor cinema','outdoor'],['Indoor cinema','indoor'],['Station platform','train']],'The platform is not an event venue. Alternatively, the indoor cinema is the only place where the weather is unlikely to change the experience. Explain which difference actually matters to the organiser.'],
+ ['Where would you meet for a winter evening?',[['Outdoor cinema','outdoor'],['Indoor cinema','indoor'],['Station platform','train']],'The platform is not an event venue. Alternatively, the indoor cinema is the only place where the weather is unlikely to change the experience. Explain which difference actually matters to the organiser.'],
  ['Which would most easily become a tradition?',[['An evening screening','outdoor'],['A table by the window','table'],['New winter socks','socks']],'Socks don’t require coordinating other people’s schedules. The outdoor screening is different in another way: repeating it depends on the weather as well as people’s availability.']]
 };
 for(const l in oddSets)extra[l].odd=oddSets[l];
@@ -362,6 +362,17 @@ function el(tag,txt='',cls=''){const e=document.createElement(tag);e.className=c
 function btn(txt,cls,fn){const b=el('button',txt,cls);b.type='button';b.onclick=fn;return b;}
 function pressed(b,val){b.setAttribute('aria-pressed',String(val));return b;}
 function photo(id,cls){const i=el('img','',cls);i.src=art[id];i.alt='';return i;}
+const addresses={
+ finish:['scene-0','scene-1','scene-2','scene-3','scene-4'],
+ A2:{rest:['scene-13','scene-11','a2-2-0','scene-2','train','scene-4','outdoor','scene-3','a2-3-1'],taboo:['scarf','scene-20','scene-21','scene-22'],clue:['scene-13','scene-12','scene-14'],order:['a2-2-0','scene-11','cafe'],pack:['scene-13','a2-2-0']},
+ B1:{rest:['b2-1-0','b1-3-1','table','b2-1-1','scene-12','cafe','train','scene-2','scene-0'],taboo:['scene-23','scene-24','scene-26','scene-25'],clue:['scene-15','scene-29','scene-28'],order:['scene-17','b1-0-0','scene-12'],pack:['scene-3','scene-18']},
+ B2:{rest:['indoor','b1-3-1','b1-0-1','table','b1-4-0','b2-0-1','scene-3','b2-1-0','scene-2'],taboo:['scene-26','scene-27','scene-4','scene-3'],clue:['scene-19','indoor','scene-16'],order:['scene-17','scene-19','a2-2-0'],pack:['scene-19','b2-0-1']}
+};
+function illustration(key,cls='round-art'){
+ const pic=el('img','',cls);
+ pic.alt='';pic.decoding='async';pic.src=roundArt[key]||art[key]||('./choices/'+key+'.webp');
+ return pic;
+}
 function focus(e){e.tabIndex=-1;e.focus({preventScroll:true});}
 function stationDone(id){return id==='cafe'?s().choices.length>0:id==='books'?s().letters.length>0:id==='rest'?win().length>0:s().played.includes(id);}
 function town(restore){
@@ -430,15 +441,15 @@ function cafe(game){
 }
 function books(game){
  const st=s(),cards=d().letters;
- game.append(el('p','Pick any envelope. Read the situation, then finish the message aloud.','game-intro'));
+ game.append(el('p','Pick a picture and finish the sentence aloud. There’s no single right answer.','game-intro'));
  const grid=el('div','','letter-grid');
  cards.forEach((card,i)=>{
   const b=pressed(btn('','letter',()=>{st.book=st.book===i?-1:i;redraw('#letter-'+i);}),st.book===i);
-  b.id='letter-'+i;b.append(el('span','0'+(i+1)),el('span',st.letters.includes(i)?'Done ✓':'Open'));grid.append(b);
+  b.id='letter-'+i;b.append(illustration(addresses.finish[i],'letter-art'),el('span','0'+(i+1)),el('span',st.letters.includes(i)?'Done ✓':''),el('span',card[0],'letter-title'));grid.append(b);
  });game.append(grid);
  if(st.book>=0){
-  const [title,scene,start,task,clue]=cards[st.book], box=el('div','','well');box.setAttribute('aria-live','polite');
-  box.append(el('h3',title),el('p',scene),el('p',start,'sentence'),el('p',task),help(clue));
+  const [title,start,task,clue]=cards[st.book], box=el('div','','well');box.setAttribute('aria-live','polite');
+  box.append(el('h3',title),illustration(addresses.finish[st.book]),el('p',start,'sentence'),el('p',task),help(clue));
   const done=st.letters.includes(st.book),actions=el('div','','actions');
   const mark=btn(done?'Finished ✓':'Mark as finished','btn',()=>{
    st.letters.push(st.book);const i=st.book;st.book=-1;redraw('#letter-'+i);
@@ -452,12 +463,12 @@ function bingo(game){
  cards.forEach(([p],i)=>{
   const b=pressed(btn('','square'+(w.includes(i)?' win':''),()=>{st.square=st.square===i?-1:i;redraw('#square-'+i);}),st.square===i);
   b.id='square-'+i;const done=st.done.includes(i);b.dataset.done=String(done);
-  b.append(el('small',done?(i+1)+' ✓':'0'+(i+1)),el('span',p));grid.append(b);
+  b.append(illustration(addresses[level].rest[i],'square-art'),el('small',done?(i+1)+' ✓':'0'+(i+1)),el('span',p));grid.append(b);
  });game.append(grid);
  const status=el('p',w.length?'Bingo! You got three in a line.':st.done.length+' / 9 completed','board-status');
  status.setAttribute('role','status');game.append(status);
  if(st.square>=0){
-  const i=st.square,done=st.done.includes(i),box=el('div','','well');box.append(el('p',cards[i][0]),help(cards[i][1]));
+  const i=st.square,done=st.done.includes(i),box=el('div','','well');box.append(illustration(addresses[level].rest[i]),el('p',cards[i][0]),help(cards[i][1]));
   const actions=el('div','','actions'),mark=btn(done?'Undo this square':'Mark this square','btn',()=>{
    if(done)st.done=st.done.filter(x=>x!==i);else st.done.push(i);
    redraw('#square-'+i);
@@ -468,7 +479,7 @@ function bingo(game){
 function choiceScene(level,index,side){
  const img=el('img','','choice-photo');
  img.alt='';img.width=420;img.height=240;img.decoding='async';
- img.src='./choices/'+level.toLowerCase()+'-'+index+'-'+side+'.webp';
+ img.src=level==='B2'&&[1,3].includes(index)?roundArt['scene-'+(index===1?5+side:7+side)]:'./choices/'+level.toLowerCase()+'-'+index+'-'+side+'.webp';
  return img;
 }
 
