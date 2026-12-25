@@ -13,6 +13,7 @@ nav,.bank,.tokens{display:flex;gap:7px;flex-wrap:wrap}nav{overflow:auto;flex-wra
 button,select,input,textarea{font:inherit}button{cursor:pointer;background:#fff;color:var(--ink);border:1px solid #cbbeb1;border-radius:9px;padding:5px 10px}
 .tab,.chip{border-radius:999px;white-space:nowrap;font-size:14px}.tab[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .chip[aria-pressed=true]{text-decoration:line-through;background:#eee9e2;color:#65584e}
+.bank-scope .bank{position:sticky;top:var(--bank-top,90px);z-index:1;background:var(--card);padding:7px 0;margin-bottom:4px;border-bottom:1px solid var(--line);max-height:32vh;max-height:min(32dvh,190px);overflow:auto;align-content:start}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
 main{max-width:920px;margin:22px auto 70px;padding:0 16px}.slide{background:var(--card);padding:28px 32px;border:1px solid var(--line);border-radius:16px}
 h2{font:600 34px/1.15 Georgia,serif;margin:0 0 12px;color:#403129}h3{font:600 23px/1.2 Georgia,serif;margin:24px 0 6px}
@@ -51,7 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <section class="slide" data-title="Use the verbs" hidden>
 <p class="eyebrow">03 · B1 · 8 minutes</p><h2>Bring the verb back</h2>
 <p>Complete each sentence. Click a phrase in the bank to cross it out or restore it.</p>
-<div class="bank" id="verb-bank"></div><div id="verbs"></div>
+<div class="bank-scope"><div class="bank" id="verb-bank"></div><div id="verbs"></div></div>
 <div class="rule"><p>With a noun: <b>put the keys away</b> / <b>put away the keys</b>.</p><p>With <b>it</b> or <b>them</b>: <b>put them away</b>. With <b>deal with</b>: <b>deal with it</b>.</p></div>
 <div id="order"></div>
 </section>
@@ -79,17 +80,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <p class="eyebrow">06 · B1 / B2 stretch · 10 minutes</p><h2>Keep the courts running</h2>
 <div class="rules-board"><h3>Club notice</h3><p>On Friday evening, newcomers waited 20 minutes because nobody cleared the courts on time. Several people left used shuttlecocks on the floor. The club wants to keep evenings welcoming and start each booking on time.</p></div>
 <p>Agree on three rules with your teacher. Make one action required, one optional and one banned. Use two multi-word verbs from the course.</p>
-<div class="bank" id="speaking-bank"></div>
+<div class="bank-scope"><div class="bank" id="speaking-bank"></div>
 <p class="support"><b>Useful language</b> · Players have to… · You don't have to… · You mustn't… · That would work if…</p>
 <label for="proposal">Write your three rules and give a reason for one.</label><textarea id="proposal" rows="1"></textarea>
-<label for="tradeoff">B2 stretch. Which rule might annoy regular players? How would you make it fair without delaying the next booking?</label><textarea id="tradeoff" rows="1"></textarea>
+<label for="tradeoff">B2 stretch. Which rule might annoy regular players? How would you make it fair without delaying the next booking?</label><textarea id="tradeoff" rows="1"></textarea></div>
 </section>
 <section class="slide" data-title="Vocabulary Bank" hidden>
 <p class="eyebrow">07 · B1 · Extra practice</p><h2>Eight verbs to practise</h2>
 <p>Choose the meaning, then use the missing particle or particles in a new situation.</p>
 <div id="vb-meaning"></div><h3>Put the pieces together</h3><div id="vb-particles"></div>
-<h3>Verb challenge</h3><p>Pick a verb from the bank and explain it using a real situation. Your partner guesses the verb. Cross it out after a correct guess.</p><div class="bank" id="challenge-bank"></div>
-<label for="challenge">Your situation or notes</label><textarea id="challenge" rows="1"></textarea>
+<h3>Verb challenge</h3><p>Pick a verb from the bank and explain it using a real situation. Your partner guesses the verb. Cross it out after a correct guess.</p><div class="bank-scope"><div class="bank" id="challenge-bank"></div>
+<label for="challenge">Your situation or notes</label><textarea id="challenge" rows="1"></textarea></div>
 </section>
 <section class="slide" data-title="Grammar Bank" hidden>
 <p class="eyebrow">08 · B1 · Extra practice</p><h2>Edit the club messages</h2>
@@ -102,7 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <p class="eyebrow">09 · B1 · Extra practice</p><h2>Two rulebooks</h2>
 <h3>A. The sports centre</h3><p>Choose the form that matches each notice.</p><div id="notice"></div>
 <label for="three">Add three rules for the centre. Decide what members have to do, what they mustn't do and what they don't have to do.</label><textarea id="three" rows="1"></textarea>
-<h3>B. The tournament handbook</h3><p>Complete the rules with the phrases in the bank. Use the details to work out each answer.</p><div class="bank" id="handbook-bank"></div><div id="handbook"></div>
+<h3>B. The tournament handbook</h3><p>Complete the rules with the phrases in the bank. Use the details to work out each answer.</p><div class="bank-scope"><div class="bank" id="handbook-bank"></div><div id="handbook"></div></div>
 </section>
 <section class="slide" data-title="Reserve questions" hidden>
 <p class="eyebrow">10 · B1 / B2 stretch · 5–10 minutes</p><h2>Which rules actually help?</h2>
@@ -167,6 +168,11 @@ function slideState(tab, slide, active) {
   tab.setAttribute("aria-selected", String(active));
 }
 go(0);
+const topBar = document.querySelector(".top");
+const setBankTop = () => document.documentElement.style.setProperty("--bank-top", Math.ceil(topBar.getBoundingClientRect().height) + "px");
+setBankTop();
+window.addEventListener("resize", setBankTop);
+if ("ResizeObserver" in window) new ResizeObserver(setBankTop).observe(topBar);
 
 function chips(id, words) {
   for (const word of words) {
